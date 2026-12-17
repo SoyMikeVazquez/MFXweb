@@ -156,16 +156,37 @@ function GalleryItem({ img, index, onClick, isRectangular, views }) {
   const [currentSrc, setCurrentSrc] = useState(() => resolveSrc(img));
   const viewCount = views && views[img.filename] != null ? views[img.filename] : 0;
 
-  // Immediate check if image is already cached/complete in memory
-  const checkComplete = useCallback(() => {
+  // Keep currentSrc synced if img prop changes
+  useEffect(() => {
+    const nextSrc = resolveSrc(img);
+    setCurrentSrc(nextSrc);
+    setError(false);
     if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [img]);
+
+  // Ref callback + periodic check for lazy-loaded images that finish in cache without firing onLoad
+  const setImgNode = useCallback((node) => {
+    imgRef.current = node;
+    if (node && node.complete && node.naturalWidth > 0) {
       setLoaded(true);
     }
   }, []);
 
   useEffect(() => {
-    checkComplete();
-  }, [checkComplete, currentSrc]);
+    if (loaded || error) return;
+    const check = () => {
+      if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+        setLoaded(true);
+      }
+    };
+    check();
+    const timer = setInterval(check, 250);
+    return () => clearInterval(timer);
+  }, [loaded, error, currentSrc]);
 
   const handleError = () => {
     if (img.filename) {
@@ -187,18 +208,18 @@ function GalleryItem({ img, index, onClick, isRectangular, views }) {
     <article
       className={`gallery-sq-item relative group ${isRectangular ? 'gallery-sq-item--video' : ''}`}
       onClick={() => onClick(index)}
-      style={{ animationDelay: `${(index % 16) * 25}ms` }}
+      style={{ animationDelay: `${(index % 12) * 20}ms` }}
     >
       {/* skeleton shimmer */}
       {!loaded && !error && <div className="sq-skeleton" />}
 
       {!error && (
         <img
-          ref={imgRef}
+          ref={setImgNode}
           src={currentSrc}
           alt={img.hover_caption}
           className={`sq-img ${loaded ? 'sq-img--loaded' : ''}`}
-          loading="lazy"
+          loading={index < 24 ? 'eager' : 'lazy'}
           decoding="async"
           onLoad={handleLoad}
           onError={handleError}

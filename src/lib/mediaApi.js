@@ -54,8 +54,9 @@ export function resolveMediaAssetUrl(urlOrPath, fallbackPrefix = '/imagenes web/
     return urlOrPath;
   }
   const normalized = urlOrPath.startsWith('/') ? urlOrPath : `${fallbackPrefix}${urlOrPath}`;
+  const encoded = encodeURI(normalized);
   if (!MEDIA_BASE_URL) {
-    return normalized;
+    return encoded;
   }
-  return `${MEDIA_BASE_URL}${normalized}`;
+  return `${MEDIA_BASE_URL}${encoded}`;
 }
