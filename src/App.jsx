@@ -144,6 +144,8 @@ function App() {
       <ScrollToHashElement />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/portafolio" element={<PortfolioPage />} />
+        <Route path="/portafolio/:slug" element={<PortfolioPage />} />
         <Route path="/gallery" element={<PortfolioPage />} />
         <Route path="/admin" element={<GalleryAdmin />} />
         <Route path="/producciones-admin" element={<ProductionsAdmin />} />

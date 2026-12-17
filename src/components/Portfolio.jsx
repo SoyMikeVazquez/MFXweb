@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../LanguageContext';
+import { getCategorySlug } from '../lib/galleryOrder';
 
 // Import images from assets/Portafolio
 import bruja from '../assets/Portafolio/bruja.jpg';
@@ -76,8 +77,11 @@ const Portfolio = () => {
             {/* Horizontal Slider */}
             <div className="w-full overflow-x-auto pb-12 hide-scrollbar">
                 <div className="flex gap-6 px-6 w-max animate-fade-in" key={activeTab}>
-                    {data[activeTab].map((item) => (
-                        <Link to={`/gallery?category=${encodeURIComponent(item.query)}`} key={item.id} className="relative group w-[300px] md:w-[400px] h-[500px] overflow-hidden bg-[#0a0a0a] border border-neutral-900 flex-shrink-0 hover:border-neutral-700 transition-all duration-500 cursor-pointer block">
+                    {data[activeTab].map((item) => {
+                        const slug = getCategorySlug(item.query);
+                        const targetUrl = slug ? `/portafolio/${slug}` : '/portafolio';
+                        return (
+                        <Link to={targetUrl} key={item.id} className="relative group w-[300px] md:w-[400px] h-[500px] overflow-hidden bg-[#0a0a0a] border border-neutral-900 flex-shrink-0 hover:border-neutral-700 transition-all duration-500 cursor-pointer block">
 
                             {/* Actual Project Image */}
                             <div className="absolute inset-0 bg-neutral-900">
@@ -101,14 +105,15 @@ const Portfolio = () => {
                                 </div>
                             </div>
                         </Link>
-                    ))}
+                        );
+                    })}
                 </div>
             </div>
 
             {/* View More Button - Kept in DOM to prevent Layout Shift */}
             <div className="container mx-auto px-6 mt-12 flex justify-center transition-opacity duration-500 opacity-100 pointer-events-auto">
                 <Link
-                    to="/gallery"
+                    to="/portafolio"
                     className="group relative px-8 py-4 bg-transparent border border-red-900 overflow-hidden transition-all duration-500 hover:border-red-600"
                 >
                     {/* Fill background on hover */}

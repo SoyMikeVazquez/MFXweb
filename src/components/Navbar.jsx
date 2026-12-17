@@ -42,7 +42,7 @@ const Navbar = () => {
                                 return (
                                     <Link
                                         key={item.key}
-                                        to="/gallery"
+                                        to="/portafolio"
                                         className="text-xs font-bold text-neutral-500 hover:text-red-600 transition-colors tracking-[0.25em] uppercase"
                                     >
                                         {t('nav', item.key)}
@@ -128,7 +128,7 @@ const Navbar = () => {
                                 return (
                                     <Link
                                         key={item.key}
-                                        to="/gallery"
+                                        to="/portafolio"
                                         onClick={closeMenu}
                                         className="text-xl font-bold text-neutral-300 hover:text-red-600 transition-colors tracking-[0.25em] uppercase border-b border-neutral-800 pb-4"
                                     >

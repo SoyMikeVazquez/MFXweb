@@ -1144,7 +1144,7 @@ function ProductionsAdminContent() {
               <ArrowLeft size={14} /> INICIO
             </Link>
             <Link
-              to="/gallery"
+              to="/portafolio"
               className="text-neutral-400 hover:text-white flex items-center gap-2 font-['Oswald'] font-bold tracking-widest text-xs uppercase transition-colors"
             >
               VER GALERÍA PÚBLICA

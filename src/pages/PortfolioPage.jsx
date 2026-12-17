@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef, useCallback, useMemo, Fragment } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, X, ChevronLeft, ChevronRight, Mail, Play, Eye, Folder } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import { isLocalHost, getDataApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
-import { getItemOrderInCategory } from '../lib/galleryOrder';
+import { getItemOrderInCategory, getCategoryFromSlug, getCategorySlug } from '../lib/galleryOrder';
 
 /* ─── Category order matching the reference site ─────────────────────────── */
 const CATEGORY_ORDER = [
@@ -479,8 +479,10 @@ function Lightbox({ images, index, views, onClose, onPrev, onNext }) {
 
 /* ─── Main page ───────────────────────────────────────────────────────────── */
 export default function PortfolioPage() {
+  const { slug } = useParams();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const rawCategory = searchParams.get('category');
+  const rawCategory = getCategoryFromSlug(slug) || searchParams.get('category');
   const rawMode = searchParams.get('mode');
 
   const initialMode = rawMode === 'production' ? 'production' : 'category';
@@ -503,46 +505,87 @@ export default function PortfolioPage() {
   const [galleryImages, setGalleryImages] = useState([]);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    if (rawMode === 'production') return;
+    const nextCat = CATEGORY_ORDER.includes(rawCategory) ? rawCategory : 'All';
+    setFilterMode('category');
+    setActiveCategory(nextCat);
+    setDisplayCategory(nextCat);
+    setSubCategory('All');
+  }, [rawCategory, rawMode]);
+
+  const rawCategoryRef = useRef(rawCategory);
+  rawCategoryRef.current = rawCategory;
+
+  useEffect(() => {
+    let cancelled = false;
+
     const applyProductions = (data) => {
-      if (!Array.isArray(data)) return;
+      if (cancelled || !Array.isArray(data)) return false;
       setProdsData(data);
-      if (rawCategory && data.some((p) => (typeof p === 'string' ? p : p?.name) === rawCategory)) {
+      const targetCat = rawCategoryRef.current;
+      if (targetCat && data.some((p) => (typeof p === 'string' ? p : p?.name) === targetCat)) {
         setFilterMode('production');
-        setActiveCategory(rawCategory);
-        setDisplayCategory(rawCategory);
+        setActiveCategory(targetCat);
+        setDisplayCategory(targetCat);
+      }
+      return data.length > 0;
+    };
+
+    const loadProductions = async () => {
+      const fetchUrl = getDataApiUrl('get_productions', '/api/productions', true);
+      try {
+        const res = await fetch(fetchUrl);
+        const data = res.ok ? await res.json() : null;
+        if (applyProductions(data)) return;
+      } catch {
+        // fallback below
+      }
+      try {
+        const fallbackRes = await fetch('/data/productions.json?t=' + Date.now());
+        const fallbackData = fallbackRes.ok ? await fallbackRes.json() : null;
+        applyProductions(fallbackData);
+      } catch {
+        // ignore
       }
     };
 
-    const fetchUrl = getDataApiUrl('get_productions', '/api/productions', true);
-    fetch(fetchUrl)
-      .then((res) => (res.ok ? res.json() : null))
-      .then(applyProductions)
-      .catch(() => {
-        fetch('/data/productions.json?t=' + Date.now())
-          .then((res) => (res.ok ? res.json() : null))
-          .then(applyProductions)
-          .catch(() => {});
-      });
+    const loadGallery = async () => {
+      const galleryUrl = getDataApiUrl('get_gallery', '/api/gallery', true);
+      try {
+        const res = await fetch(galleryUrl);
+        const data = res.ok ? await res.json() : null;
+        if (!cancelled && Array.isArray(data) && data.length > 0) {
+          setGalleryImages(data);
+          setLoadingGallery(false);
+          return;
+        }
+      } catch {
+        // fallback below
+      }
+      try {
+        const fallbackRes = await fetch('/data/images_canonical.json?t=' + Date.now());
+        const fallbackData = fallbackRes.ok ? await fallbackRes.json() : null;
+        if (!cancelled && Array.isArray(fallbackData) && fallbackData.length > 0) {
+          setGalleryImages(fallbackData);
+        }
+      } catch {
+        // ignore
+      } finally {
+        if (!cancelled) setLoadingGallery(false);
+      }
+    };
 
-    // Fetch dynamic live gallery canonical images
-    const galleryUrl = getDataApiUrl('get_gallery', '/api/gallery', true);
-    fetch(galleryUrl)
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) setGalleryImages(data);
-      })
-      .catch(() => {
-        fetch('/data/images_canonical.json?t=' + Date.now())
-          .then((res) => (res.ok ? res.json() : null))
-          .then((data) => {
-            if (Array.isArray(data) && data.length > 0) setGalleryImages(data);
-          })
-          .catch(() => {});
-      })
-      .finally(() => {
-        setLoadingGallery(false);
-      });
-  }, [isLocal, rawCategory]);
+    loadProductions();
+    loadGallery();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isLocal]);
 
   const currentProdObj = useMemo(() => {
     if (filterMode !== 'production') return null;
@@ -619,11 +662,15 @@ export default function PortfolioPage() {
   }, [currentFilename, isLocal]);
 
   // Smooth category switch
-  const handleCategory = useCallback((cat) => {
+  const handleCategory = useCallback((cat, nextMode = filterMode) => {
     if (cat === activeCategory || transitioning) return;
     setTransitioning(true);
     setActiveCategory(cat);
     setSubCategory('All');
+    if (nextMode === 'category') {
+      const targetSlug = getCategorySlug(cat);
+      navigate(targetSlug ? `/portafolio/${targetSlug}` : '/portafolio', { replace: true });
+    }
     setTimeout(() => {
       setDisplayCategory(cat);
       setTransitioning(false);
@@ -633,7 +680,7 @@ export default function PortfolioPage() {
         window.scrollTo({ top: filterEl.offsetTop - 10, behavior: 'smooth' });
       }
     }, 180);
-  }, [activeCategory, transitioning]);
+  }, [activeCategory, transitioning, filterMode, navigate]);
 
   // Lock scroll for lightbox
   useEffect(() => {
@@ -660,7 +707,7 @@ export default function PortfolioPage() {
       {/* ── Mode toggle ─────────────────────────────────────────────────── */}
       <div className="flex justify-center gap-8 py-4 bg-transparent border-b border-neutral-900/50 relative z-10">
         <button 
-          onClick={() => { setFilterMode('category'); handleCategory('All'); }} 
+          onClick={() => { setFilterMode('category'); handleCategory('All', 'category'); }} 
           className={`text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] font-['Oswald'] transition-all duration-300 ${filterMode === 'category' ? 'text-red-700' : 'text-neutral-600 hover:text-neutral-300'}`}
         >
           Categorías
@@ -670,7 +717,7 @@ export default function PortfolioPage() {
             setFilterMode('production'); 
             const first = prodsData.length > 0 ? (typeof prodsData[0] === 'string' ? prodsData[0] : prodsData[0]?.name || '') : '';
             if (first) {
-              handleCategory(first);
+              handleCategory(first, 'production');
             }
           }} 
           className={`text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] font-['Oswald'] transition-all duration-300 ${filterMode === 'production' ? 'text-red-700' : 'text-neutral-600 hover:text-neutral-300'}`}

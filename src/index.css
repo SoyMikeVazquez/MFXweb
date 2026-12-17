@@ -215,8 +215,8 @@ body {
   overflow: hidden;
   cursor: pointer;
   background: #111;
-  opacity: 0;
-  animation: sqIn 0.35s ease-out forwards;
+  opacity: 1;
+  animation: sqIn 0.3s ease-out;
 }
 @keyframes sqIn {
   from { opacity: 0; transform: scale(0.97); }

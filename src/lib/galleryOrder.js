@@ -9,6 +9,30 @@ export const GALLERY_CATEGORIES = [
   'Costumes Masks',
 ];
 
+export const CATEGORY_SLUGS = {
+  'All': '',
+  'Character Make Up': 'character-make-up',
+  'Horror Fantasy': 'horror-and-fantasy',
+  'Old Age': 'old-age',
+  'Realistic Bodies': 'realistic-bodies',
+  'Realistic Animals': 'realistic-animals',
+  'Puppets & Animatronics': 'puppets-animatronics',
+  'Blood Wounds': 'blood-and-wounds',
+  'Costumes Masks': 'costumes-and-masks',
+  'Videos': 'videos',
+};
+
+export function getCategorySlug(category) {
+  return CATEGORY_SLUGS[category] ?? '';
+}
+
+export function getCategoryFromSlug(slug) {
+  if (!slug) return 'All';
+  const normalized = slug.toLowerCase().trim();
+  const entry = Object.entries(CATEGORY_SLUGS).find(([, s]) => s === normalized);
+  return entry ? entry[0] : null;
+}
+
 export function belongsToCategory(item, category) {
   if (!item) return false;
   if (!category || category === 'All') return true;
