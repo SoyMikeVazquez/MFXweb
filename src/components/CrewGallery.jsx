@@ -1,22 +1,22 @@
 import { useState, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import btsNew1 from '../assets/FotosDelCrew/bts-new-1.jpg';
-import btsNew2 from '../assets/FotosDelCrew/bts-new-2.jpg';
-import btsNew3 from '../assets/FotosDelCrew/bts-new-3.jpg';
-import btsNew4 from '../assets/FotosDelCrew/bts-new-4.jpg';
-import bts1 from '../assets/FotosDelCrew/bts-1.jpg';
-import img1 from '../assets/FotosDelCrew/CaracterizacionMomia.jpg';
-import img2 from '../assets/FotosDelCrew/CreacionDeHipopotamos.jpg';
-import img3 from '../assets/FotosDelCrew/DummieBebe.jpg';
-import img4 from '../assets/FotosDelCrew/DummiePero.jpg';
-import img6 from '../assets/FotosDelCrew/Prostetico Dummie Embarazo.jpg';
-import img7 from '../assets/FotosDelCrew/ResidentEvilTrailer2026Creacion.jpg';
-import img8 from '../assets/FotosDelCrew/SkettiesCreacionComercial.jpg';
-import img9 from '../assets/FotosDelCrew/CaracterizacionBruja.jpg';
-import img11 from '../assets/FotosDelCrew/FiestaEnLaMadrigueraComoSeHizo.jpg';
-import img12 from '../assets/FotosDelCrew/ProsteticosCaracterizacionMomia.jpg';
-import img15 from '../assets/FotosDelCrew/crew-3.jpg';
-import img16 from '../assets/FotosDelCrew/crew-4.jpg';
+import crew01 from '../assets/FotosDelCrew/01-bts-new-1.jpg';
+import crew02 from '../assets/FotosDelCrew/02-bts-new-4.jpg';
+import crew03 from '../assets/FotosDelCrew/03-bts-1.jpg';
+import crew04 from '../assets/FotosDelCrew/04-bts-new-3.jpg';
+import crew05 from '../assets/FotosDelCrew/05-crew-3.jpg';
+import crew06 from '../assets/FotosDelCrew/06-bts-new-2.jpg';
+import crew07 from '../assets/FotosDelCrew/07-crew-4.jpg';
+import crew08 from '../assets/FotosDelCrew/08-CaracterizacionMomia.jpg';
+import crew09 from '../assets/FotosDelCrew/09-CreacionDeHipopotamos.jpg';
+import crew10 from '../assets/FotosDelCrew/10-DummieBebe.jpg';
+import crew11 from '../assets/FotosDelCrew/11-DummiePero.jpg';
+import crew12 from '../assets/FotosDelCrew/12-ProsteticoDummieEmbarazo.jpg';
+import crew13 from '../assets/FotosDelCrew/13-ResidentEvilTrailer2026Creacion.jpg';
+import crew14 from '../assets/FotosDelCrew/14-SkettiesCreacionComercial.jpg';
+import crew15 from '../assets/FotosDelCrew/15-CaracterizacionBruja.jpg';
+import crew16 from '../assets/FotosDelCrew/16-FiestaEnLaMadrigueraComoSeHizo.jpg';
+import crew17 from '../assets/FotosDelCrew/17-ProsteticosCaracterizacionMomia.jpg';
 
 import { useLanguage } from '../LanguageContext';
 
@@ -25,23 +25,23 @@ const CrewGallery = () => {
     const [selectedIdx, setSelectedIdx] = useState(null);
 
     const allImages = [
-        btsNew1,
-        btsNew4,
-        bts1,
-        btsNew3,
-        img15,
-        btsNew2,
-        img16,
-        img1,
-        img2,
-        img3,
-        img4,
-        img6,
-        img7,
-        img8,
-        img9,
-        img11,
-        img12
+        crew01,
+        crew02,
+        crew03,
+        crew04,
+        crew05,
+        crew06,
+        crew07,
+        crew08,
+        crew09,
+        crew10,
+        crew11,
+        crew12,
+        crew13,
+        crew14,
+        crew15,
+        crew16,
+        crew17
     ];
 
     // Lightbox navigation
