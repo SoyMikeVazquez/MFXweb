@@ -90,19 +90,39 @@ function prepareImages(portfolioImages, productionsList, category, filterMode = 
   }
 
   // General Portfolio
-  return portfolioImages
+  const visibleImages = portfolioImages.filter(
+    (img) => img.hidden !== true && img.src_url && img.hover_caption
+  );
+
+  if (category === 'All') {
+    const orderedCategories = CATEGORY_ORDER.filter((c) => c !== 'All');
+    return orderedCategories.flatMap((cat) => {
+      const group = visibleImages
+        .filter((img) =>
+          cat === 'Videos' ? img.is_video === true : img.categories?.includes(cat)
+        )
+        .sort((a, b) => {
+          const oa = getItemOrderInCategory(a, cat);
+          const ob = getItemOrderInCategory(b, cat);
+          if (oa !== ob) return oa - ob;
+          return (a.order ?? Infinity) - (b.order ?? Infinity);
+        });
+
+      const sectionLabel = CATEGORY_LABELS[cat] || cat.toUpperCase();
+      return group.map((img) => ({
+        ...img,
+        _sectionKey: cat,
+        _sectionLabel: sectionLabel,
+        _sectionCount: group.length,
+      }));
+    });
+  }
+
+  return visibleImages
     .filter((img) => {
-      if (img.hidden === true) return false;
-      if (!img.src_url || !img.hover_caption) return false;
-      
       if (category === 'Videos') {
         return img.is_video === true;
       }
-      
-      if (category === 'All') {
-        return img.categories?.length > 0 || img.is_video === true;
-      }
-
       return img.categories?.includes(category);
     })
     .sort((a, b) => {
@@ -714,16 +734,32 @@ export default function PortfolioPage() {
             </div>
           ) : (
             filtered.map((img, idx) => {
-              const currentOrder = img.folder || img.orderName || '';
-              const prevOrder = idx > 0 ? (filtered[idx - 1].folder || filtered[idx - 1].orderName || '') : null;
-              const isNewOrder = filterMode === 'production' && Boolean(currentOrder) && currentOrder !== prevOrder;
-              const orderCount = isNewOrder
-                ? filtered.filter(item => (item.folder || item.orderName) === currentOrder && (!img.productionName || item.productionName === img.productionName)).length
+              const isProdMode = filterMode === 'production';
+              const isAllCategoriesMode = filterMode === 'category' && displayCategory === 'All';
+
+              const currentSection = isProdMode
+                ? (img.folder || img.orderName || '')
+                : isAllCategoriesMode
+                  ? (img._sectionLabel || '')
+                  : '';
+              const prevSection = idx > 0
+                ? (isProdMode
+                    ? (filtered[idx - 1].folder || filtered[idx - 1].orderName || '')
+                    : isAllCategoriesMode
+                      ? (filtered[idx - 1]._sectionLabel || '')
+                      : '')
+                : null;
+
+              const isNewSection = Boolean(currentSection) && currentSection !== prevSection;
+              const sectionCount = isNewSection
+                ? (isAllCategoriesMode
+                    ? img._sectionCount
+                    : filtered.filter(item => (item.folder || item.orderName) === currentSection && (!img.productionName || item.productionName === img.productionName)).length)
                 : 0;
 
               return (
-                <Fragment key={`${displayCategory}-${subCategory}-${img.filename}-${img.order ?? idx}`}>
-                  {isNewOrder && (
+                <Fragment key={`${displayCategory}-${subCategory}-${img._sectionKey || ''}-${img.filename}-${img.order ?? idx}`}>
+                  {isNewSection && (
                     <div
                       className={`col-span-full w-full flex items-center gap-3 select-none ${
                         idx === 0 ? 'pt-2 pb-3 mb-1' : 'pt-10 pb-3 mt-6 mb-1 border-t border-neutral-900/60'
@@ -732,12 +768,12 @@ export default function PortfolioPage() {
                     >
                       <div className="flex items-center gap-2.5">
                         <span className="w-1 h-3.5 bg-red-600 rounded-xs block"></span>
-                        <Folder size={13} className="text-red-500" />
+                        {isProdMode && <Folder size={13} className="text-red-500" />}
                         <h3 className="text-xs sm:text-sm font-bold font-['Oswald'] uppercase tracking-widest text-neutral-200">
-                          {currentOrder}
+                          {currentSection}
                         </h3>
                         <span className="text-[11px] font-sans italic text-neutral-500 font-normal">
-                          ({orderCount} {orderCount === 1 ? 'trabajo' : 'trabajos'})
+                          ({sectionCount} {sectionCount === 1 ? 'trabajo' : 'trabajos'})
                         </span>
                       </div>
                       <div className="flex-1 h-px bg-gradient-to-r from-red-900/40 via-neutral-800 to-transparent"></div>
