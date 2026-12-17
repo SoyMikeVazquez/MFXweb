@@ -86,13 +86,19 @@ export function normalizeGalleryOrders(rawList) {
 /**
  * Reorders an item inside a single category (1..M) or globally ('All'),
  * keeping all other categories and 'All' untouched when editing a category.
+ * Matches by exact item reference first so duplicate filenames never collide.
  */
-export function reorderGalleryItem(gallery, category, fromFilename, toZeroBasedIndex) {
-  if (!Array.isArray(gallery) || !fromFilename) return gallery;
+export function reorderGalleryItem(gallery, category, fromItemOrFilename, toZeroBasedIndex) {
+  if (!Array.isArray(gallery) || !fromItemOrFilename) return gallery;
+
+  const isTarget = (candidate) =>
+    typeof fromItemOrFilename === 'object'
+      ? candidate === fromItemOrFilename
+      : candidate.filename === fromItemOrFilename;
 
   if (!category || category === 'All') {
     const globalList = [...gallery].sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
-    const fromIdx = globalList.findIndex((i) => i.filename === fromFilename);
+    const fromIdx = globalList.findIndex(isTarget);
     if (fromIdx === -1) return gallery;
     const clampedTo = Math.max(0, Math.min(toZeroBasedIndex, globalList.length - 1));
     const [moved] = globalList.splice(fromIdx, 1);
@@ -109,20 +115,20 @@ export function reorderGalleryItem(gallery, category, fromFilename, toZeroBasedI
       return (a.order ?? Infinity) - (b.order ?? Infinity);
     });
 
-  const fromIdx = catList.findIndex((i) => i.filename === fromFilename);
+  const fromIdx = catList.findIndex(isTarget);
   if (fromIdx === -1) return gallery;
   const clampedTo = Math.max(0, Math.min(toZeroBasedIndex, catList.length - 1));
   const [moved] = catList.splice(fromIdx, 1);
   catList.splice(clampedTo, 0, moved);
 
-  const rankByFilename = new Map(catList.map((item, idx) => [item.filename, idx + 1]));
+  const rankByItem = new Map(catList.map((item, idx) => [item, idx + 1]));
   return gallery.map((item) => {
-    if (!rankByFilename.has(item.filename)) return item;
+    if (!rankByItem.has(item)) return item;
     return {
       ...item,
       category_orders: {
         ...(item.category_orders || {}),
-        [category]: rankByFilename.get(item.filename),
+        [category]: rankByItem.get(item),
       },
     };
   });

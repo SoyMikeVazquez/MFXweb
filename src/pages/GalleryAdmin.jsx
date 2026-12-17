@@ -33,6 +33,49 @@ import {
 
 const CATEGORIES = GALLERY_CATEGORIES;
 
+function OrderNumberInput({ value, max, onCommit }) {
+  const [draft, setDraft] = useState(String(value));
+
+  useEffect(() => {
+    setDraft(String(value));
+  }, [value]);
+
+  const commit = () => {
+    const parsed = parseInt(draft, 10);
+    if (isNaN(parsed) || parsed < 1) {
+      setDraft(String(value));
+      return;
+    }
+    const clamped = Math.min(parsed, max);
+    setDraft(String(clamped));
+    if (clamped !== value) {
+      onCommit(String(clamped));
+    }
+  };
+
+  return (
+    <input
+      type="number"
+      value={draft}
+      onChange={(e) => setDraft(e.target.value)}
+      onBlur={commit}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          e.currentTarget.blur();
+        } else if (e.key === 'Escape') {
+          setDraft(String(value));
+          e.currentTarget.blur();
+        }
+      }}
+      className="w-12 bg-black border border-neutral-900 text-center py-1.5 text-xs text-white rounded font-sans focus:outline-none focus:border-red-950 font-bold shrink-0"
+      min="1"
+      max={max}
+      title={`Escribe un número del 1 al ${max} y presiona Enter`}
+    />
+  );
+}
+
 const CATEGORY_LABELS = {
   'Character Make Up': 'CHARACTER MAKE UP',
   'Horror Fantasy': 'HORROR AND FANTASY',
@@ -704,14 +747,14 @@ function GalleryAdminContent() {
       return;
     }
 
-    const targetPos = activeCategoryItems.findIndex((g) => g.filename === itemTarget.filename);
+    const targetPos = activeCategoryItems.findIndex((g) => g === itemTarget);
     if (targetPos === -1) {
       setDraggedIdx(null);
       setDragOverIdx(null);
       return;
     }
 
-    setGallery(reorderGalleryItem(gallery, selectedCategoryFilter, itemMoved.filename, targetPos));
+    setGallery(reorderGalleryItem(gallery, selectedCategoryFilter, itemMoved, targetPos));
     setDraggedIdx(null);
     setDragOverIdx(null);
   };
@@ -723,22 +766,22 @@ function GalleryAdminContent() {
 
     const itemA = filteredItems[index];
     const itemB = filteredItems[newIndex];
-    const targetPos = activeCategoryItems.findIndex((item) => item.filename === itemB.filename);
+    const targetPos = activeCategoryItems.findIndex((item) => item === itemB);
     if (targetPos === -1) return;
 
-    setGallery(reorderGalleryItem(gallery, selectedCategoryFilter, itemA.filename, targetPos));
+    setGallery(reorderGalleryItem(gallery, selectedCategoryFilter, itemA, targetPos));
   };
 
   const moveToExtreme = (index, toEnd) => {
     const itemToMove = filteredItems[index];
     if (!itemToMove) return;
     const targetPos = toEnd ? activeCategoryItems.length - 1 : 0;
-    setGallery(reorderGalleryItem(gallery, selectedCategoryFilter, itemToMove.filename, targetPos));
+    setGallery(reorderGalleryItem(gallery, selectedCategoryFilter, itemToMove, targetPos));
   };
 
   const handleDeleteImage = (item) => {
     if (window.confirm(`¿Estás seguro de que quieres eliminar esta imagen de la galería? Esta acción no se puede deshacer y se aplicará cuando guardes los cambios.\n\n${item.filename}`)) {
-      const updatedGallery = gallery.filter(i => i.filename !== item.filename);
+      const updatedGallery = gallery.filter(i => i !== item);
       setGallery(normalizeGalleryOrders(updatedGallery));
       showToast(`Imagen eliminada: ${item.filename}. No olvides hacer clic en GUARDAR CAMBIOS.`);
     }
@@ -816,7 +859,7 @@ function GalleryAdminContent() {
     const maxLen = activeCategoryItems.length || 1;
     if (newOrder > maxLen) newOrder = maxLen;
 
-    setGallery(reorderGalleryItem(gallery, selectedCategoryFilter, item.filename, newOrder - 1));
+    setGallery(reorderGalleryItem(gallery, selectedCategoryFilter, item, newOrder - 1));
   };
 
   // Toggle item visibility
@@ -1469,14 +1512,10 @@ function GalleryAdminContent() {
                           <GripVertical size={16} />
                         </span>
                         <span className="text-xs font-['Oswald'] text-neutral-500 uppercase mr-1 sm:hidden">Orden:</span>
-                        <input 
-                          type="number"
+                        <OrderNumberInput
                           value={displayOrder}
-                          onChange={(e) => handleOrderChange(item, e.target.value)}
-                          className="w-12 bg-black border border-neutral-900 text-center py-1.5 text-xs text-white rounded font-sans focus:outline-none focus:border-red-950 font-bold shrink-0"
-                          min="1"
                           max={maxOrder}
-                          title={`Escribe un número del 1 al ${maxOrder} para mover de posición`}
+                          onCommit={(val) => handleOrderChange(item, val)}
                         />
                         <span className="text-[10px] text-neutral-600 sm:hidden">de {maxOrder}</span>
                       </div>
