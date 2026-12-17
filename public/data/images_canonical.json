@@ -108,63 +108,15 @@
     }
   },
   {
-    "src_url": "https://maquillajefxmexico.com/wp-content/uploads/2024/02/88D9CF3B-6F46-4518-9742-8D7AB7BA0152-300x245.jpg",
-    "filename": "Señora_Acero__Tv_Series__2014.jpg",
-    "hover_caption": "“Señora Acero” Tv Series  2014",
-    "categories": [
-      "Character Make Up"
-    ],
-    "order": 10,
-    "hidden": true,
-    "category_orders": {
-      "Character Make Up": 10
-    }
-  },
-  {
-    "src_url": "/imagenes web/imagenes/Bardo_film_2022_4.jpg",
-    "filename": "Bardo_film_2022_4.jpg",
-    "hover_caption": "“Bardo” Film – Prosthetic application only. Design by Mike Hill 2019",
-    "categories": [
-      "Character Make Up"
-    ],
-    "order": 11,
-    "hidden": true,
-    "category_orders": {
-      "Character Make Up": 11
-    }
-  },
-  {
-    "src_url": "https://maquillajefxmexico.com/wp-content/uploads/2024/01/fotos-cuadradas-5-300x300.jpg",
-    "filename": "Mal_de_ojo__Film_2022.jpg",
-    "hover_caption": "“Mal de ojo” Film 2022",
-    "categories": [],
-    "order": 12,
-    "hidden": true,
-    "category_orders": {}
-  },
-  {
-    "src_url": "/imagenes web/imagenes/El_Dia_de_la_Union_film_2018.jpg",
-    "filename": "El_Dia_de_la_Union_film_2018.jpg",
-    "hover_caption": "“El Día de la Unión” film  2018",
-    "categories": [
-      "Old Age"
-    ],
-    "order": 13,
-    "hidden": true,
-    "category_orders": {
-      "Old Age": 1
-    }
-  },
-  {
     "src_url": "/imagenes web/imagenes/Geechee_makeup_test_film_2020.jpg",
     "filename": "Geechee_makeup_test_film_2020.jpg",
     "hover_caption": "“Geechee ” (makeup test) film  2020",
     "categories": [
       "Old Age"
     ],
-    "order": 14,
+    "order": 10,
     "category_orders": {
-      "Old Age": 2
+      "Old Age": 1
     }
   },
   {
@@ -174,9 +126,9 @@
     "categories": [
       "Character Make Up"
     ],
-    "order": 15,
+    "order": 11,
     "category_orders": {
-      "Character Make Up": 12
+      "Character Make Up": 10
     }
   },
   {
@@ -187,9 +139,9 @@
       "Character Make Up"
     ],
     "productions": [],
-    "order": 16,
+    "order": 12,
     "category_orders": {
-      "Character Make Up": 13
+      "Character Make Up": 11
     }
   },
   {
@@ -200,74 +152,9 @@
       "Character Make Up"
     ],
     "productions": [],
-    "order": 17,
+    "order": 13,
     "category_orders": {
-      "Character Make Up": 14
-    }
-  },
-  {
-    "src_url": "https://maquillajefxmexico.com/wp-content/uploads/2024/02/IMG_8186-300x203.jpg",
-    "filename": "Paramedicos___Canal_11_TV_Series_2013.jpg",
-    "hover_caption": "“Paramedicos”  Canal 11 TV Series 2013",
-    "categories": [
-      "Character Make Up"
-    ],
-    "order": 18,
-    "hidden": true,
-    "category_orders": {
-      "Character Make Up": 15
-    }
-  },
-  {
-    "src_url": "https://maquillajefxmexico.com/wp-content/uploads/2024/01/17-300x210.jpg",
-    "filename": "Paramedicos___Canal_11_TV_Series_2013_1.jpg",
-    "hover_caption": "“Paramedicos”  Canal 11 TV Series 2013",
-    "categories": [
-      "Character Make Up"
-    ],
-    "order": 19,
-    "hidden": true,
-    "category_orders": {
-      "Character Make Up": 16
-    }
-  },
-  {
-    "src_url": "https://maquillajefxmexico.com/wp-content/uploads/2024/02/79F7E392-C8F9-4449-8AE8-F4F076903ABE-240x300.jpg",
-    "filename": "Libre_de_culpa__Short_film_2015.jpg",
-    "hover_caption": "“Libre de culpa” Short film 2015",
-    "categories": [
-      "Character Make Up"
-    ],
-    "order": 20,
-    "hidden": true,
-    "category_orders": {
-      "Character Make Up": 17
-    }
-  },
-  {
-    "src_url": "https://maquillajefxmexico.com/wp-content/uploads/2024/01/burnscar-223x300.jpg",
-    "filename": "Diablero__Netflix_series__2018.jpg",
-    "hover_caption": "“Diablero” Netflix series  2018",
-    "categories": [
-      "Character Make Up"
-    ],
-    "order": 21,
-    "hidden": true,
-    "category_orders": {
-      "Character Make Up": 18
-    }
-  },
-  {
-    "src_url": "https://maquillajefxmexico.com/wp-content/uploads/2024/04/7BA57875-C797-4E6F-A126-EA363953594F-300x180.jpg",
-    "filename": "Bajo_la_sal__Film_2008.jpg",
-    "hover_caption": "“Bajo la sal” Film 2008",
-    "categories": [
-      "Character Make Up"
-    ],
-    "order": 22,
-    "hidden": true,
-    "category_orders": {
-      "Character Make Up": 19
+      "Character Make Up": 12
     }
   },
   {
@@ -277,9 +164,9 @@
     "categories": [
       "Character Make Up"
     ],
-    "order": 23,
+    "order": 14,
     "category_orders": {
-      "Character Make Up": 20
+      "Character Make Up": 13
     }
   },
   {
@@ -289,7 +176,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 24,
+    "order": 15,
     "category_orders": {
       "Horror Fantasy": 1
     }
@@ -301,7 +188,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 25,
+    "order": 16,
     "category_orders": {
       "Horror Fantasy": 2
     }
@@ -313,7 +200,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 26,
+    "order": 17,
     "category_orders": {
       "Horror Fantasy": 3
     }
@@ -325,7 +212,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 27,
+    "order": 18,
     "category_orders": {
       "Horror Fantasy": 4
     }
@@ -337,7 +224,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 28,
+    "order": 19,
     "hidden": false,
     "category_orders": {
       "Horror Fantasy": 5
@@ -351,7 +238,7 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 29,
+    "order": 20,
     "category_orders": {
       "Horror Fantasy": 6
     }
@@ -364,7 +251,7 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 30,
+    "order": 21,
     "category_orders": {
       "Horror Fantasy": 7
     }
@@ -377,7 +264,7 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 31,
+    "order": 22,
     "category_orders": {
       "Horror Fantasy": 8
     }
@@ -390,7 +277,7 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 32,
+    "order": 23,
     "category_orders": {
       "Horror Fantasy": 9
     }
@@ -403,7 +290,7 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 33,
+    "order": 24,
     "category_orders": {
       "Horror Fantasy": 10
     }
@@ -416,7 +303,7 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 34,
+    "order": 25,
     "category_orders": {
       "Horror Fantasy": 11
     }
@@ -429,7 +316,7 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 35,
+    "order": 26,
     "category_orders": {
       "Horror Fantasy": 12
     }
@@ -442,7 +329,7 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 36,
+    "order": 27,
     "category_orders": {
       "Horror Fantasy": 13
     }
@@ -454,7 +341,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 37,
+    "order": 28,
     "category_orders": {
       "Horror Fantasy": 14
     }
@@ -466,7 +353,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 38,
+    "order": 29,
     "category_orders": {
       "Horror Fantasy": 15
     }
@@ -478,7 +365,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 39,
+    "order": 30,
     "category_orders": {
       "Horror Fantasy": 16
     }
@@ -490,7 +377,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 40,
+    "order": 31,
     "category_orders": {
       "Horror Fantasy": 17
     }
@@ -502,7 +389,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 41,
+    "order": 32,
     "category_orders": {
       "Horror Fantasy": 18
     }
@@ -514,7 +401,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 42,
+    "order": 33,
     "category_orders": {
       "Horror Fantasy": 19
     }
@@ -526,7 +413,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 43,
+    "order": 34,
     "category_orders": {
       "Horror Fantasy": 20
     }
@@ -538,7 +425,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 44,
+    "order": 35,
     "category_orders": {
       "Horror Fantasy": 21
     }
@@ -550,7 +437,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 45,
+    "order": 36,
     "category_orders": {
       "Horror Fantasy": 22
     }
@@ -562,7 +449,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 46,
+    "order": 37,
     "category_orders": {
       "Horror Fantasy": 23
     }
@@ -574,7 +461,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 47,
+    "order": 38,
     "category_orders": {
       "Horror Fantasy": 24
     }
@@ -586,7 +473,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 48,
+    "order": 39,
     "category_orders": {
       "Horror Fantasy": 25
     }
@@ -598,7 +485,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 49,
+    "order": 40,
     "category_orders": {
       "Horror Fantasy": 26
     }
@@ -610,7 +497,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 50,
+    "order": 41,
     "category_orders": {
       "Horror Fantasy": 27
     }
@@ -622,7 +509,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 51,
+    "order": 42,
     "hidden": false,
     "category_orders": {
       "Horror Fantasy": 28
@@ -635,7 +522,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 52,
+    "order": 43,
     "category_orders": {
       "Horror Fantasy": 29
     }
@@ -647,7 +534,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 53,
+    "order": 44,
     "category_orders": {
       "Horror Fantasy": 30
     }
@@ -659,7 +546,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 54,
+    "order": 45,
     "category_orders": {
       "Horror Fantasy": 31
     }
@@ -671,7 +558,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 55,
+    "order": 46,
     "category_orders": {
       "Horror Fantasy": 32
     }
@@ -683,7 +570,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 56,
+    "order": 47,
     "category_orders": {
       "Horror Fantasy": 33
     }
@@ -695,7 +582,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 57,
+    "order": 48,
     "category_orders": {
       "Horror Fantasy": 34
     }
@@ -707,7 +594,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 58,
+    "order": 49,
     "category_orders": {
       "Horror Fantasy": 35
     }
@@ -719,7 +606,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 59,
+    "order": 50,
     "category_orders": {
       "Horror Fantasy": 36
     }
@@ -731,7 +618,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 60,
+    "order": 51,
     "category_orders": {
       "Horror Fantasy": 37
     }
@@ -743,7 +630,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 61,
+    "order": 52,
     "category_orders": {
       "Horror Fantasy": 38
     }
@@ -755,7 +642,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 62,
+    "order": 53,
     "category_orders": {
       "Horror Fantasy": 39
     }
@@ -767,7 +654,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 63,
+    "order": 54,
     "category_orders": {
       "Horror Fantasy": 40
     }
@@ -779,7 +666,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 64,
+    "order": 55,
     "hidden": false,
     "category_orders": {
       "Horror Fantasy": 41
@@ -792,7 +679,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 65,
+    "order": 56,
     "hidden": false,
     "category_orders": {
       "Horror Fantasy": 42
@@ -806,7 +693,7 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 66,
+    "order": 57,
     "category_orders": {
       "Horror Fantasy": 43
     }
@@ -818,7 +705,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 67,
+    "order": 58,
     "category_orders": {
       "Horror Fantasy": 44
     }
@@ -830,7 +717,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 68,
+    "order": 59,
     "category_orders": {
       "Horror Fantasy": 45
     }
@@ -842,7 +729,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 69,
+    "order": 60,
     "category_orders": {
       "Horror Fantasy": 46
     }
@@ -854,7 +741,7 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 70,
+    "order": 61,
     "category_orders": {
       "Horror Fantasy": 47
     }
@@ -866,22 +753,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 71,
+    "order": 62,
     "category_orders": {
       "Horror Fantasy": 48
-    }
-  },
-  {
-    "src_url": "/imagenes web/imagenes/TV_Commercial_2015.jpg",
-    "filename": "TV_Commercial_2015.jpg",
-    "hover_caption": "TV Commercial 2015",
-    "categories": [
-      "Horror Fantasy"
-    ],
-    "order": 72,
-    "hidden": true,
-    "category_orders": {
-      "Horror Fantasy": 49
     }
   },
   {
@@ -891,9 +765,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 73,
+    "order": 63,
     "category_orders": {
-      "Horror Fantasy": 50
+      "Horror Fantasy": 49
     }
   },
   {
@@ -903,9 +777,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 74,
+    "order": 64,
     "category_orders": {
-      "Horror Fantasy": 51
+      "Horror Fantasy": 50
     }
   },
   {
@@ -915,9 +789,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 75,
+    "order": 65,
     "category_orders": {
-      "Horror Fantasy": 52
+      "Horror Fantasy": 51
     }
   },
   {
@@ -927,9 +801,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 76,
+    "order": 66,
     "category_orders": {
-      "Horror Fantasy": 53
+      "Horror Fantasy": 52
     }
   },
   {
@@ -939,9 +813,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 77,
+    "order": 67,
     "category_orders": {
-      "Horror Fantasy": 54
+      "Horror Fantasy": 53
     }
   },
   {
@@ -951,9 +825,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 78,
+    "order": 68,
     "category_orders": {
-      "Horror Fantasy": 55
+      "Horror Fantasy": 54
     }
   },
   {
@@ -963,9 +837,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 79,
+    "order": 69,
     "category_orders": {
-      "Horror Fantasy": 56
+      "Horror Fantasy": 55
     }
   },
   {
@@ -975,9 +849,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 80,
+    "order": 70,
     "category_orders": {
-      "Horror Fantasy": 57
+      "Horror Fantasy": 56
     }
   },
   {
@@ -987,9 +861,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 81,
+    "order": 71,
     "category_orders": {
-      "Horror Fantasy": 58
+      "Horror Fantasy": 57
     }
   },
   {
@@ -999,9 +873,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 82,
+    "order": 72,
     "category_orders": {
-      "Horror Fantasy": 59
+      "Horror Fantasy": 58
     }
   },
   {
@@ -1012,9 +886,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 83,
+    "order": 73,
     "category_orders": {
-      "Horror Fantasy": 60
+      "Horror Fantasy": 59
     }
   },
   {
@@ -1025,9 +899,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 84,
+    "order": 74,
     "category_orders": {
-      "Horror Fantasy": 61
+      "Horror Fantasy": 60
     }
   },
   {
@@ -1038,9 +912,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 85,
+    "order": 75,
     "category_orders": {
-      "Horror Fantasy": 62
+      "Horror Fantasy": 61
     }
   },
   {
@@ -1051,24 +925,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 86,
+    "order": 76,
     "category_orders": {
-      "Horror Fantasy": 63
-    }
-  },
-  {
-    "src_url": "https://maquillajefxmexico.com/wp-content/uploads/2024/01/WhatsApp-Image-2024-01-29-at-4.10.23-PM-1-300x259.jpeg",
-    "filename": "Perseguidos__TV_series_2016.jpeg",
-    "hover_caption": "“Perseguidos” TV series 2016",
-    "categories": [
-      "Character Make Up",
-      "Old Age"
-    ],
-    "order": 87,
-    "hidden": true,
-    "category_orders": {
-      "Character Make Up": 21,
-      "Old Age": 3
+      "Horror Fantasy": 62
     }
   },
   {
@@ -1078,9 +937,9 @@
     "categories": [
       "Old Age"
     ],
-    "order": 88,
+    "order": 77,
     "category_orders": {
-      "Old Age": 4
+      "Old Age": 2
     }
   },
   {
@@ -1090,9 +949,9 @@
     "categories": [
       "Old Age"
     ],
-    "order": 89,
+    "order": 78,
     "category_orders": {
-      "Old Age": 5
+      "Old Age": 3
     }
   },
   {
@@ -1102,9 +961,9 @@
     "categories": [
       "Old Age"
     ],
-    "order": 90,
+    "order": 79,
     "category_orders": {
-      "Old Age": 6
+      "Old Age": 4
     }
   },
   {
@@ -1114,9 +973,9 @@
     "categories": [
       "Old Age"
     ],
-    "order": 91,
+    "order": 80,
     "category_orders": {
-      "Old Age": 7
+      "Old Age": 5
     }
   },
   {
@@ -1126,9 +985,9 @@
     "categories": [
       "Old Age"
     ],
-    "order": 92,
+    "order": 81,
     "category_orders": {
-      "Old Age": 8
+      "Old Age": 6
     }
   },
   {
@@ -1138,9 +997,9 @@
     "categories": [
       "Old Age"
     ],
-    "order": 93,
+    "order": 82,
     "category_orders": {
-      "Old Age": 9
+      "Old Age": 7
     }
   },
   {
@@ -1150,9 +1009,9 @@
     "categories": [
       "Old Age"
     ],
-    "order": 94,
+    "order": 83,
     "category_orders": {
-      "Old Age": 10
+      "Old Age": 8
     }
   },
   {
@@ -1162,7 +1021,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 95,
+    "order": 84,
     "category_orders": {
       "Realistic Bodies": 1
     }
@@ -1174,9 +1033,9 @@
     "categories": [
       "Old Age"
     ],
-    "order": 96,
+    "order": 85,
     "category_orders": {
-      "Old Age": 11
+      "Old Age": 9
     }
   },
   {
@@ -1186,7 +1045,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 97,
+    "order": 86,
     "category_orders": {
       "Realistic Bodies": 2
     }
@@ -1198,7 +1057,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 98,
+    "order": 87,
     "category_orders": {
       "Realistic Bodies": 3
     }
@@ -1210,7 +1069,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 99,
+    "order": 88,
     "category_orders": {
       "Realistic Bodies": 4
     }
@@ -1222,7 +1081,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 100,
+    "order": 89,
     "category_orders": {
       "Realistic Bodies": 5
     }
@@ -1234,7 +1093,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 101,
+    "order": 90,
     "category_orders": {
       "Realistic Bodies": 6
     }
@@ -1246,7 +1105,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 102,
+    "order": 91,
     "category_orders": {
       "Realistic Bodies": 7
     }
@@ -1258,7 +1117,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 103,
+    "order": 92,
     "category_orders": {
       "Realistic Bodies": 8
     }
@@ -1270,7 +1129,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 104,
+    "order": 93,
     "category_orders": {
       "Realistic Bodies": 9
     }
@@ -1282,7 +1141,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 105,
+    "order": 94,
     "category_orders": {
       "Realistic Bodies": 10
     }
@@ -1294,7 +1153,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 106,
+    "order": 95,
     "category_orders": {
       "Realistic Bodies": 11
     }
@@ -1306,7 +1165,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 107,
+    "order": 96,
     "category_orders": {
       "Realistic Bodies": 12
     }
@@ -1318,7 +1177,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 108,
+    "order": 97,
     "category_orders": {
       "Realistic Bodies": 13
     }
@@ -1330,7 +1189,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 109,
+    "order": 98,
     "category_orders": {
       "Realistic Bodies": 14
     }
@@ -1342,7 +1201,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 110,
+    "order": 99,
     "category_orders": {
       "Realistic Bodies": 15
     }
@@ -1354,7 +1213,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 111,
+    "order": 100,
     "category_orders": {
       "Realistic Bodies": 16
     }
@@ -1366,7 +1225,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 112,
+    "order": 101,
     "category_orders": {
       "Realistic Bodies": 17
     }
@@ -1378,7 +1237,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 113,
+    "order": 102,
     "category_orders": {
       "Realistic Bodies": 18
     }
@@ -1390,7 +1249,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 114,
+    "order": 103,
     "category_orders": {
       "Realistic Bodies": 19
     }
@@ -1402,7 +1261,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 115,
+    "order": 104,
     "category_orders": {
       "Realistic Bodies": 20
     }
@@ -1414,7 +1273,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 116,
+    "order": 105,
     "category_orders": {
       "Realistic Bodies": 21
     }
@@ -1426,7 +1285,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 117,
+    "order": 106,
     "category_orders": {
       "Realistic Bodies": 22
     }
@@ -1438,7 +1297,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 118,
+    "order": 107,
     "category_orders": {
       "Realistic Bodies": 23
     }
@@ -1450,7 +1309,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 119,
+    "order": 108,
     "category_orders": {
       "Realistic Bodies": 24
     }
@@ -1462,7 +1321,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 120,
+    "order": 109,
     "category_orders": {
       "Realistic Bodies": 25
     }
@@ -1474,7 +1333,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 121,
+    "order": 110,
     "category_orders": {
       "Realistic Bodies": 26
     }
@@ -1486,7 +1345,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 122,
+    "order": 111,
     "category_orders": {
       "Realistic Bodies": 27
     }
@@ -1498,7 +1357,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 123,
+    "order": 112,
     "category_orders": {
       "Realistic Bodies": 28
     }
@@ -1510,7 +1369,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 124,
+    "order": 113,
     "category_orders": {
       "Realistic Bodies": 29
     }
@@ -1522,7 +1381,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 125,
+    "order": 114,
     "category_orders": {
       "Realistic Bodies": 30
     }
@@ -1534,7 +1393,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 126,
+    "order": 115,
     "category_orders": {
       "Realistic Bodies": 31
     }
@@ -1546,7 +1405,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 127,
+    "order": 116,
     "category_orders": {
       "Realistic Bodies": 32
     }
@@ -1558,22 +1417,9 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 128,
+    "order": 117,
     "category_orders": {
       "Realistic Bodies": 33
-    }
-  },
-  {
-    "src_url": "/imagenes web/imagenes/Sin_origen_film_2020.jpg",
-    "filename": "Sin_origen_film_2020.jpg",
-    "hover_caption": "“Sin origen” film  2020",
-    "categories": [
-      "Horror Fantasy"
-    ],
-    "order": 129,
-    "hidden": true,
-    "category_orders": {
-      "Horror Fantasy": 64
     }
   },
   {
@@ -1583,7 +1429,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 130,
+    "order": 118,
     "category_orders": {
       "Realistic Bodies": 34
     }
@@ -1595,7 +1441,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 131,
+    "order": 119,
     "category_orders": {
       "Realistic Bodies": 35
     }
@@ -1607,7 +1453,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 132,
+    "order": 120,
     "category_orders": {
       "Realistic Bodies": 36
     }
@@ -1619,7 +1465,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 133,
+    "order": 121,
     "category_orders": {
       "Realistic Bodies": 37
     }
@@ -1631,7 +1477,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 134,
+    "order": 122,
     "category_orders": {
       "Realistic Bodies": 38
     }
@@ -1643,7 +1489,7 @@
     "categories": [
       "Realistic Bodies"
     ],
-    "order": 135,
+    "order": 123,
     "category_orders": {
       "Realistic Bodies": 39
     }
@@ -1656,7 +1502,7 @@
       "Realistic Animals"
     ],
     "productions": [],
-    "order": 136,
+    "order": 124,
     "category_orders": {
       "Realistic Animals": 1
     }
@@ -1668,7 +1514,7 @@
     "categories": [
       "Realistic Animals"
     ],
-    "order": 137,
+    "order": 125,
     "category_orders": {
       "Realistic Animals": 2
     }
@@ -1680,7 +1526,7 @@
     "categories": [
       "Realistic Animals"
     ],
-    "order": 138,
+    "order": 126,
     "category_orders": {
       "Realistic Animals": 3
     }
@@ -1692,7 +1538,7 @@
     "categories": [
       "Realistic Animals"
     ],
-    "order": 139,
+    "order": 127,
     "category_orders": {
       "Realistic Animals": 4
     }
@@ -1704,7 +1550,7 @@
     "categories": [
       "Realistic Animals"
     ],
-    "order": 140,
+    "order": 128,
     "category_orders": {
       "Realistic Animals": 5
     }
@@ -1716,7 +1562,7 @@
     "categories": [
       "Realistic Animals"
     ],
-    "order": 141,
+    "order": 129,
     "category_orders": {
       "Realistic Animals": 6
     }
@@ -1728,7 +1574,7 @@
     "categories": [
       "Realistic Animals"
     ],
-    "order": 142,
+    "order": 130,
     "category_orders": {
       "Realistic Animals": 7
     }
@@ -1740,7 +1586,7 @@
     "categories": [
       "Realistic Animals"
     ],
-    "order": 143,
+    "order": 131,
     "category_orders": {
       "Realistic Animals": 8
     }
@@ -1752,7 +1598,7 @@
     "categories": [
       "Realistic Animals"
     ],
-    "order": 144,
+    "order": 132,
     "category_orders": {
       "Realistic Animals": 9
     }
@@ -1764,7 +1610,7 @@
     "categories": [
       "Realistic Animals"
     ],
-    "order": 145,
+    "order": 133,
     "category_orders": {
       "Realistic Animals": 10
     }
@@ -1777,7 +1623,7 @@
       "Realistic Animals",
       "Puppets"
     ],
-    "order": 146,
+    "order": 134,
     "category_orders": {
       "Realistic Animals": 11,
       "Puppets": 1
@@ -1791,7 +1637,7 @@
       "Realistic Animals",
       "Puppets"
     ],
-    "order": 147,
+    "order": 135,
     "category_orders": {
       "Realistic Animals": 12,
       "Puppets": 2
@@ -1804,7 +1650,7 @@
     "categories": [
       "Realistic Animals"
     ],
-    "order": 148,
+    "order": 136,
     "category_orders": {
       "Realistic Animals": 13
     }
@@ -1816,7 +1662,7 @@
     "categories": [
       "Realistic Animals"
     ],
-    "order": 149,
+    "order": 137,
     "category_orders": {
       "Realistic Animals": 14
     }
@@ -1828,7 +1674,7 @@
     "categories": [
       "Realistic Animals"
     ],
-    "order": 150,
+    "order": 138,
     "category_orders": {
       "Realistic Animals": 15
     }
@@ -1840,7 +1686,7 @@
     "categories": [
       "Realistic Animals"
     ],
-    "order": 151,
+    "order": 139,
     "category_orders": {
       "Realistic Animals": 16
     }
@@ -1853,7 +1699,7 @@
       "Realistic Animals",
       "Puppets"
     ],
-    "order": 152,
+    "order": 140,
     "category_orders": {
       "Realistic Animals": 17,
       "Puppets": 3
@@ -1867,7 +1713,7 @@
       "Realistic Animals",
       "Puppets"
     ],
-    "order": 153,
+    "order": 141,
     "category_orders": {
       "Realistic Animals": 18,
       "Puppets": 4
@@ -1880,42 +1726,10 @@
     "categories": [
       "Realistic Animals"
     ],
-    "order": 154,
+    "order": 142,
     "category_orders": {
       "Realistic Animals": 19
     }
-  },
-  {
-    "src_url": "/imagenes web/imagenes/La_Hora_Marcada_Vix_TV_Series_2023_2.jpeg",
-    "filename": "La_Hora_Marcada_Vix_TV_Series_2023_2.jpeg",
-    "hover_caption": "“La Hora Marcada” Vix TV Series 2023",
-    "categories": [],
-    "order": 155,
-    "category_orders": {}
-  },
-  {
-    "src_url": "/imagenes web/imagenes/La_Hora_Marcada_Vix_TV_Series_2023_3.jpeg",
-    "filename": "La_Hora_Marcada_Vix_TV_Series_2023_3.jpeg",
-    "hover_caption": "“La Hora Marcada” Vix TV Series 2023",
-    "categories": [],
-    "order": 156,
-    "category_orders": {}
-  },
-  {
-    "src_url": "/imagenes web/imagenes/Presencias_film_2022_10.jpg",
-    "filename": "Presencias_film_2022_10.jpg",
-    "hover_caption": "“Presencias” film  2022",
-    "categories": [],
-    "order": 157,
-    "category_orders": {}
-  },
-  {
-    "src_url": "/imagenes web/imagenes/Bella_de_dia_Remake_Film_2017.jpeg",
-    "filename": "Bella_de_dia_Remake_Film_2017.jpeg",
-    "hover_caption": "“Bella de día” (Remake) Film 2017",
-    "categories": [],
-    "order": 158,
-    "category_orders": {}
   },
   {
     "src_url": "/imagenes web/imagenes/Cucaracha_Rod_Puppet_Nintendo_Tv_Commercial_2008.jpg",
@@ -1924,7 +1738,7 @@
     "categories": [
       "Puppets"
     ],
-    "order": 159,
+    "order": 143,
     "category_orders": {
       "Puppets": 5
     }
@@ -1936,7 +1750,7 @@
     "categories": [
       "Puppets"
     ],
-    "order": 160,
+    "order": 144,
     "category_orders": {
       "Puppets": 6
     }
@@ -1948,7 +1762,7 @@
     "categories": [
       "Puppets"
     ],
-    "order": 161,
+    "order": 145,
     "category_orders": {
       "Puppets": 7
     }
@@ -1960,7 +1774,7 @@
     "categories": [
       "Puppets"
     ],
-    "order": 162,
+    "order": 146,
     "category_orders": {
       "Puppets": 8
     }
@@ -1972,7 +1786,7 @@
     "categories": [
       "Puppets"
     ],
-    "order": 163,
+    "order": 147,
     "category_orders": {
       "Puppets": 9
     }
@@ -1984,7 +1798,7 @@
     "categories": [
       "Puppets"
     ],
-    "order": 164,
+    "order": 148,
     "category_orders": {
       "Puppets": 10
     }
@@ -1996,48 +1810,9 @@
     "categories": [
       "Puppets"
     ],
-    "order": 165,
+    "order": 149,
     "category_orders": {
       "Puppets": 11
-    }
-  },
-  {
-    "src_url": "/imagenes web/imagenes/TV_Commercial_2015.jpg",
-    "filename": "TV_Commercial_2015.jpg",
-    "hover_caption": "Tv Commercial 2015",
-    "categories": [
-      "Puppets"
-    ],
-    "order": 166,
-    "hidden": true,
-    "category_orders": {
-      "Puppets": 12
-    }
-  },
-  {
-    "src_url": "https://maquillajefxmexico.com/wp-content/uploads/2024/01/cropped-LOGO-BLANCO-4-178x45.png",
-    "filename": "Noche_de_Fuego__film__2021.png",
-    "hover_caption": "“Noche de Fuego” film  2021",
-    "categories": [],
-    "order": 167,
-    "hidden": true,
-    "category_orders": {}
-  },
-  {
-    "src_url": "/imagenes web/imagenes/Creno incio.jpeg",
-    "filename": "Creno incio.jpeg",
-    "hover_caption": "Test Video Spot",
-    "categories": [
-      "Horror Fantasy"
-    ],
-    "is_video": true,
-    "video_url": "https://vimeo.com/712396347",
-    "video_type": "vimeo",
-    "order": 168,
-    "hidden": true,
-    "category_orders": {
-      "Horror Fantasy": 65,
-      "Videos": 1
     }
   },
   {
@@ -2048,9 +1823,9 @@
     "is_video": true,
     "video_url": "https://player.vimeo.com/video/1104591739?h=ebadf88bef",
     "video_type": "vimeo",
-    "order": 169,
+    "order": 150,
     "category_orders": {
-      "Videos": 2
+      "Videos": 1
     }
   },
   {
@@ -2061,9 +1836,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1104586421?fl=pl&fe=sh",
     "video_type": "vimeo",
-    "order": 170,
+    "order": 151,
     "category_orders": {
-      "Videos": 3
+      "Videos": 2
     }
   },
   {
@@ -2074,9 +1849,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1104584942?fl=pl&fe=sh",
     "video_type": "vimeo",
-    "order": 171,
+    "order": 152,
     "category_orders": {
-      "Videos": 4
+      "Videos": 3
     }
   },
   {
@@ -2087,9 +1862,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1131041379?fl=pl&fe=sh",
     "video_type": "vimeo",
-    "order": 172,
+    "order": 153,
     "category_orders": {
-      "Videos": 5
+      "Videos": 4
     }
   },
   {
@@ -2100,9 +1875,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1104583790?fl=pl&fe=sh",
     "video_type": "vimeo",
-    "order": 173,
+    "order": 154,
     "category_orders": {
-      "Videos": 6
+      "Videos": 5
     }
   },
   {
@@ -2113,9 +1888,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1107576170?fl=pl&fe=sh",
     "video_type": "vimeo",
-    "order": 174,
+    "order": 155,
     "category_orders": {
-      "Videos": 7
+      "Videos": 6
     }
   },
   {
@@ -2126,9 +1901,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1107579277?fl=pl&fe=sh",
     "video_type": "vimeo",
-    "order": 175,
+    "order": 156,
     "category_orders": {
-      "Videos": 8
+      "Videos": 7
     }
   },
   {
@@ -2139,9 +1914,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1104582606",
     "video_type": "vimeo",
-    "order": 176,
+    "order": 157,
     "category_orders": {
-      "Videos": 9
+      "Videos": 8
     }
   },
   {
@@ -2152,9 +1927,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1104580916",
     "video_type": "vimeo",
-    "order": 177,
+    "order": 158,
     "category_orders": {
-      "Videos": 10
+      "Videos": 9
     }
   },
   {
@@ -2165,9 +1940,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1107518726",
     "video_type": "vimeo",
-    "order": 178,
+    "order": 159,
     "category_orders": {
-      "Videos": 11
+      "Videos": 10
     }
   },
   {
@@ -2178,9 +1953,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1107518626",
     "video_type": "vimeo",
-    "order": 179,
+    "order": 160,
     "category_orders": {
-      "Videos": 12
+      "Videos": 11
     }
   },
   {
@@ -2191,9 +1966,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1107581301",
     "video_type": "vimeo",
-    "order": 180,
+    "order": 161,
     "category_orders": {
-      "Videos": 13
+      "Videos": 12
     }
   },
   {
@@ -2204,9 +1979,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1107581287",
     "video_type": "vimeo",
-    "order": 181,
+    "order": 162,
     "category_orders": {
-      "Videos": 14
+      "Videos": 13
     }
   },
   {
@@ -2217,9 +1992,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1105280263",
     "video_type": "vimeo",
-    "order": 182,
+    "order": 163,
     "category_orders": {
-      "Videos": 15
+      "Videos": 14
     }
   },
   {
@@ -2230,9 +2005,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1107580198",
     "video_type": "vimeo",
-    "order": 183,
+    "order": 164,
     "category_orders": {
-      "Videos": 16
+      "Videos": 15
     }
   },
   {
@@ -2243,9 +2018,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1107579766",
     "video_type": "vimeo",
-    "order": 184,
+    "order": 165,
     "category_orders": {
-      "Videos": 17
+      "Videos": 16
     }
   },
   {
@@ -2256,9 +2031,9 @@
     "is_video": true,
     "video_url": "https://vimeo.com/1105280206",
     "video_type": "vimeo",
-    "order": 185,
+    "order": 166,
     "category_orders": {
-      "Videos": 18
+      "Videos": 17
     }
   },
   {
@@ -2268,7 +2043,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 186,
+    "order": 167,
     "category_orders": {
       "Blood Wounds": 1
     }
@@ -2280,7 +2055,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 187,
+    "order": 168,
     "category_orders": {
       "Blood Wounds": 2
     }
@@ -2292,7 +2067,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 188,
+    "order": 169,
     "category_orders": {
       "Blood Wounds": 3
     }
@@ -2304,7 +2079,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 189,
+    "order": 170,
     "category_orders": {
       "Blood Wounds": 4
     }
@@ -2317,7 +2092,7 @@
       "Blood Wounds"
     ],
     "productions": [],
-    "order": 190,
+    "order": 171,
     "category_orders": {
       "Blood Wounds": 5
     }
@@ -2330,7 +2105,7 @@
       "Blood Wounds"
     ],
     "productions": [],
-    "order": 191,
+    "order": 172,
     "category_orders": {
       "Blood Wounds": 6
     }
@@ -2343,7 +2118,7 @@
       "Blood Wounds"
     ],
     "productions": [],
-    "order": 192,
+    "order": 173,
     "category_orders": {
       "Blood Wounds": 7
     }
@@ -2356,7 +2131,7 @@
       "Blood Wounds"
     ],
     "productions": [],
-    "order": 193,
+    "order": 174,
     "category_orders": {
       "Blood Wounds": 8
     }
@@ -2368,7 +2143,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 194,
+    "order": 175,
     "category_orders": {
       "Blood Wounds": 9
     }
@@ -2380,7 +2155,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 195,
+    "order": 176,
     "category_orders": {
       "Blood Wounds": 10
     }
@@ -2392,7 +2167,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 196,
+    "order": 177,
     "category_orders": {
       "Blood Wounds": 11
     }
@@ -2404,7 +2179,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 197,
+    "order": 178,
     "category_orders": {
       "Blood Wounds": 12
     }
@@ -2416,7 +2191,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 198,
+    "order": 179,
     "category_orders": {
       "Blood Wounds": 13
     }
@@ -2428,7 +2203,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 199,
+    "order": 180,
     "category_orders": {
       "Blood Wounds": 14
     }
@@ -2440,7 +2215,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 200,
+    "order": 181,
     "category_orders": {
       "Blood Wounds": 15
     }
@@ -2452,7 +2227,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 201,
+    "order": 182,
     "category_orders": {
       "Blood Wounds": 16
     }
@@ -2464,7 +2239,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 202,
+    "order": 183,
     "category_orders": {
       "Blood Wounds": 17
     }
@@ -2476,7 +2251,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 203,
+    "order": 184,
     "category_orders": {
       "Blood Wounds": 18
     }
@@ -2488,7 +2263,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 204,
+    "order": 185,
     "category_orders": {
       "Blood Wounds": 19
     }
@@ -2500,7 +2275,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 205,
+    "order": 186,
     "category_orders": {
       "Blood Wounds": 20
     }
@@ -2512,7 +2287,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 206,
+    "order": 187,
     "category_orders": {
       "Blood Wounds": 21
     }
@@ -2524,7 +2299,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 207,
+    "order": 188,
     "category_orders": {
       "Blood Wounds": 22
     }
@@ -2536,7 +2311,7 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 208,
+    "order": 189,
     "category_orders": {
       "Blood Wounds": 23
     }
@@ -2548,22 +2323,9 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 209,
+    "order": 190,
     "category_orders": {
       "Blood Wounds": 24
-    }
-  },
-  {
-    "src_url": "/imagenes web/imagenes/El_Dia_de_la_Union_film_2018.jpg",
-    "filename": "El_Dia_de_la_Union_film_2018.jpg",
-    "hover_caption": "“El día de la unión” Film 2018",
-    "categories": [
-      "Blood Wounds"
-    ],
-    "order": 210,
-    "hidden": true,
-    "category_orders": {
-      "Blood Wounds": 25
     }
   },
   {
@@ -2573,9 +2335,9 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 211,
+    "order": 191,
     "category_orders": {
-      "Blood Wounds": 26
+      "Blood Wounds": 25
     }
   },
   {
@@ -2585,9 +2347,9 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 212,
+    "order": 192,
     "category_orders": {
-      "Blood Wounds": 27
+      "Blood Wounds": 26
     }
   },
   {
@@ -2597,7 +2359,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 213,
+    "order": 193,
     "category_orders": {
       "Costumes Masks": 1
     }
@@ -2609,7 +2371,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 214,
+    "order": 194,
     "category_orders": {
       "Costumes Masks": 2
     }
@@ -2621,7 +2383,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 215,
+    "order": 195,
     "category_orders": {
       "Costumes Masks": 3
     }
@@ -2633,7 +2395,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 216,
+    "order": 196,
     "category_orders": {
       "Costumes Masks": 4
     }
@@ -2645,7 +2407,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 217,
+    "order": 197,
     "category_orders": {
       "Costumes Masks": 5
     }
@@ -2657,7 +2419,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 218,
+    "order": 198,
     "category_orders": {
       "Costumes Masks": 6
     }
@@ -2669,7 +2431,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 219,
+    "order": 199,
     "category_orders": {
       "Costumes Masks": 7
     }
@@ -2681,7 +2443,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 220,
+    "order": 200,
     "category_orders": {
       "Costumes Masks": 8
     }
@@ -2693,7 +2455,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 221,
+    "order": 201,
     "hidden": false,
     "category_orders": {
       "Costumes Masks": 9
@@ -2706,7 +2468,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 222,
+    "order": 202,
     "category_orders": {
       "Costumes Masks": 10
     }
@@ -2718,7 +2480,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 223,
+    "order": 203,
     "category_orders": {
       "Costumes Masks": 11
     }
@@ -2730,7 +2492,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 224,
+    "order": 204,
     "category_orders": {
       "Costumes Masks": 12
     }
@@ -2742,7 +2504,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 225,
+    "order": 205,
     "category_orders": {
       "Costumes Masks": 13
     }
@@ -2754,7 +2516,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 226,
+    "order": 206,
     "category_orders": {
       "Costumes Masks": 14
     }
@@ -2766,7 +2528,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 227,
+    "order": 207,
     "category_orders": {
       "Costumes Masks": 15
     }
@@ -2778,7 +2540,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 228,
+    "order": 208,
     "category_orders": {
       "Costumes Masks": 16
     }
@@ -2790,7 +2552,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 229,
+    "order": 209,
     "category_orders": {
       "Costumes Masks": 17
     }
@@ -2802,7 +2564,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 230,
+    "order": 210,
     "category_orders": {
       "Costumes Masks": 18
     }
@@ -2814,7 +2576,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 231,
+    "order": 211,
     "category_orders": {
       "Costumes Masks": 19
     }
@@ -2826,7 +2588,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 232,
+    "order": 212,
     "category_orders": {
       "Costumes Masks": 20
     }
@@ -2838,7 +2600,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 233,
+    "order": 213,
     "category_orders": {
       "Costumes Masks": 21
     }
@@ -2850,7 +2612,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 234,
+    "order": 214,
     "category_orders": {
       "Costumes Masks": 22
     }
@@ -2862,7 +2624,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 235,
+    "order": 215,
     "category_orders": {
       "Costumes Masks": 23
     }
@@ -2874,9 +2636,9 @@
     "categories": [
       "Character Make Up"
     ],
-    "order": 236,
+    "order": 216,
     "category_orders": {
-      "Character Make Up": 22
+      "Character Make Up": 14
     }
   },
   {
@@ -2886,9 +2648,9 @@
     "categories": [
       "Character Make Up"
     ],
-    "order": 237,
+    "order": 217,
     "category_orders": {
-      "Character Make Up": 23
+      "Character Make Up": 15
     }
   },
   {
@@ -2898,9 +2660,9 @@
     "categories": [
       "Character Make Up"
     ],
-    "order": 238,
+    "order": 218,
     "category_orders": {
-      "Character Make Up": 24
+      "Character Make Up": 16
     }
   },
   {
@@ -2910,9 +2672,9 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 239,
+    "order": 219,
     "category_orders": {
-      "Blood Wounds": 28
+      "Blood Wounds": 27
     }
   },
   {
@@ -2922,9 +2684,9 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 240,
+    "order": 220,
     "category_orders": {
-      "Blood Wounds": 29
+      "Blood Wounds": 28
     }
   },
   {
@@ -2934,9 +2696,9 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 241,
+    "order": 221,
     "category_orders": {
-      "Blood Wounds": 30
+      "Blood Wounds": 29
     }
   },
   {
@@ -2946,9 +2708,9 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 242,
+    "order": 222,
     "category_orders": {
-      "Blood Wounds": 31
+      "Blood Wounds": 30
     }
   },
   {
@@ -2958,9 +2720,9 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 243,
+    "order": 223,
     "category_orders": {
-      "Blood Wounds": 32
+      "Blood Wounds": 31
     }
   },
   {
@@ -2970,31 +2732,10 @@
     "categories": [
       "Blood Wounds"
     ],
-    "order": 244,
+    "order": 224,
     "category_orders": {
-      "Blood Wounds": 33
+      "Blood Wounds": 32
     }
-  },
-  {
-    "src_url": "/imagenes web/imagenes/“Diablero” Netflix series  2018.webp",
-    "filename": "“Diablero” Netflix series  2018.webp",
-    "hover_caption": "“Diablero” Netflix series  2018",
-    "categories": [
-      "Blood Wounds"
-    ],
-    "order": 245,
-    "hidden": true,
-    "category_orders": {
-      "Blood Wounds": 34
-    }
-  },
-  {
-    "src_url": "/imagenes web/imagenes/“El infierno” film  2010.webp",
-    "filename": "“El infierno” film  2010.webp",
-    "hover_caption": "“El infierno” film  2010",
-    "categories": [],
-    "order": 246,
-    "category_orders": {}
   },
   {
     "src_url": "/imagenes web/imagenes/aa.webp",
@@ -3003,7 +2744,7 @@
     "categories": [
       "Puppets & Animatronics"
     ],
-    "order": 247,
+    "order": 225,
     "category_orders": {
       "Puppets & Animatronics": 1
     }
@@ -3015,7 +2756,7 @@
     "categories": [
       "Puppets & Animatronics"
     ],
-    "order": 248,
+    "order": 226,
     "category_orders": {
       "Puppets & Animatronics": 2
     }
@@ -3027,7 +2768,7 @@
     "categories": [
       "Puppets & Animatronics"
     ],
-    "order": 249,
+    "order": 227,
     "category_orders": {
       "Puppets & Animatronics": 3
     }
@@ -3039,7 +2780,7 @@
     "categories": [
       "Puppets & Animatronics"
     ],
-    "order": 250,
+    "order": 228,
     "category_orders": {
       "Puppets & Animatronics": 4
     }
@@ -3051,7 +2792,7 @@
     "categories": [
       "Puppets & Animatronics"
     ],
-    "order": 251,
+    "order": 229,
     "category_orders": {
       "Puppets & Animatronics": 5
     }
@@ -3063,7 +2804,7 @@
     "categories": [
       "Puppets & Animatronics"
     ],
-    "order": 252,
+    "order": 230,
     "category_orders": {
       "Puppets & Animatronics": 6
     }
@@ -3075,7 +2816,7 @@
     "categories": [
       "Puppets & Animatronics"
     ],
-    "order": 253,
+    "order": 231,
     "category_orders": {
       "Puppets & Animatronics": 7
     }
@@ -3087,7 +2828,7 @@
     "categories": [
       "Puppets & Animatronics"
     ],
-    "order": 254,
+    "order": 232,
     "category_orders": {
       "Puppets & Animatronics": 8
     }
@@ -3099,7 +2840,7 @@
     "categories": [
       "Puppets & Animatronics"
     ],
-    "order": 255,
+    "order": 233,
     "category_orders": {
       "Puppets & Animatronics": 9
     }
@@ -3111,7 +2852,7 @@
     "categories": [
       "Puppets & Animatronics"
     ],
-    "order": 256,
+    "order": 234,
     "category_orders": {
       "Puppets & Animatronics": 10
     }
@@ -3123,7 +2864,7 @@
     "categories": [
       "Puppets & Animatronics"
     ],
-    "order": 257,
+    "order": 235,
     "category_orders": {
       "Puppets & Animatronics": 11
     }
@@ -3135,7 +2876,7 @@
     "categories": [
       "Puppets & Animatronics"
     ],
-    "order": 258,
+    "order": 236,
     "category_orders": {
       "Puppets & Animatronics": 12
     }
@@ -3147,7 +2888,7 @@
     "categories": [
       "Costumes Masks"
     ],
-    "order": 259,
+    "order": 237,
     "category_orders": {
       "Costumes Masks": 24
     }
@@ -3160,9 +2901,9 @@
       "Blood Wounds"
     ],
     "productions": [],
-    "order": 260,
+    "order": 238,
     "category_orders": {
-      "Blood Wounds": 35
+      "Blood Wounds": 33
     }
   },
   {
@@ -3173,9 +2914,9 @@
       "Blood Wounds"
     ],
     "productions": [],
-    "order": 261,
+    "order": 239,
     "category_orders": {
-      "Blood Wounds": 36
+      "Blood Wounds": 34
     }
   },
   {
@@ -3186,9 +2927,9 @@
       "Blood Wounds"
     ],
     "productions": [],
-    "order": 262,
+    "order": 240,
     "category_orders": {
-      "Blood Wounds": 37
+      "Blood Wounds": 35
     }
   },
   {
@@ -3199,9 +2940,9 @@
       "Blood Wounds"
     ],
     "productions": [],
-    "order": 263,
+    "order": 241,
     "category_orders": {
-      "Blood Wounds": 38
+      "Blood Wounds": 36
     }
   },
   {
@@ -3212,9 +2953,9 @@
       "Blood Wounds"
     ],
     "productions": [],
-    "order": 264,
+    "order": 242,
     "category_orders": {
-      "Blood Wounds": 39
+      "Blood Wounds": 37
     }
   },
   {
@@ -3225,9 +2966,9 @@
       "Blood Wounds"
     ],
     "productions": [],
-    "order": 265,
+    "order": 243,
     "category_orders": {
-      "Blood Wounds": 40
+      "Blood Wounds": 38
     }
   },
   {
@@ -3238,9 +2979,9 @@
       "Blood Wounds"
     ],
     "productions": [],
-    "order": 266,
+    "order": 244,
     "category_orders": {
-      "Blood Wounds": 41
+      "Blood Wounds": 39
     }
   },
   {
@@ -3251,9 +2992,9 @@
       "Blood Wounds"
     ],
     "productions": [],
-    "order": 267,
+    "order": 245,
     "category_orders": {
-      "Blood Wounds": 42
+      "Blood Wounds": 40
     }
   },
   {
@@ -3264,7 +3005,7 @@
       "Realistic Bodies"
     ],
     "productions": [],
-    "order": 268,
+    "order": 246,
     "category_orders": {
       "Realistic Bodies": 40
     }
@@ -3277,7 +3018,7 @@
       "Realistic Bodies"
     ],
     "productions": [],
-    "order": 269,
+    "order": 247,
     "category_orders": {
       "Realistic Bodies": 41
     }
@@ -3290,7 +3031,7 @@
       "Realistic Bodies"
     ],
     "productions": [],
-    "order": 270,
+    "order": 248,
     "category_orders": {
       "Realistic Bodies": 42
     }
@@ -3303,7 +3044,7 @@
       "Realistic Bodies"
     ],
     "productions": [],
-    "order": 271,
+    "order": 249,
     "category_orders": {
       "Realistic Bodies": 43
     }
@@ -3316,7 +3057,7 @@
       "Realistic Bodies"
     ],
     "productions": [],
-    "order": 272,
+    "order": 250,
     "category_orders": {
       "Realistic Bodies": 44
     }
@@ -3329,7 +3070,7 @@
       "Realistic Bodies"
     ],
     "productions": [],
-    "order": 273,
+    "order": 251,
     "category_orders": {
       "Realistic Bodies": 45
     }
@@ -3338,31 +3079,13 @@
     "src_url": "/imagenes web/imagenes/Pa__rvulos_23.png",
     "filename": "Pa__rvulos_23.png",
     "hover_caption": "\"Párvulos: Hijos del apocalipsis\" Film 2024",
-    "categories": [],
-    "productions": [],
-    "order": 274,
-    "category_orders": {}
-  },
-  {
-    "src_url": "/imagenes web/imagenes/Pa__rvulos_24.png",
-    "filename": "Pa__rvulos_24.png",
-    "hover_caption": "\"Párvulos: Hijos del apocalipsis\" Film 2024",
-    "categories": [],
-    "productions": [],
-    "order": 275,
-    "category_orders": {}
-  },
-  {
-    "src_url": "/imagenes web/imagenes/Pa__rvulos_23.png",
-    "filename": "Pa__rvulos_23.png",
-    "hover_caption": "\"Párvulos: Hijos del apocalipsis\" Film 2024",
     "categories": [
       "Character Make Up"
     ],
     "productions": [],
-    "order": 276,
+    "order": 252,
     "category_orders": {
-      "Character Make Up": 25
+      "Character Make Up": 17
     }
   },
   {
@@ -3373,9 +3096,9 @@
       "Character Make Up"
     ],
     "productions": [],
-    "order": 277,
+    "order": 253,
     "category_orders": {
-      "Character Make Up": 26
+      "Character Make Up": 18
     }
   },
   {
@@ -3386,7 +3109,7 @@
       "Puppets & Animatronics"
     ],
     "productions": [],
-    "order": 278,
+    "order": 254,
     "category_orders": {
       "Puppets & Animatronics": 13
     }
@@ -3399,7 +3122,7 @@
       "Puppets & Animatronics"
     ],
     "productions": [],
-    "order": 279,
+    "order": 255,
     "category_orders": {
       "Puppets & Animatronics": 14
     }
@@ -3412,7 +3135,7 @@
       "Puppets & Animatronics"
     ],
     "productions": [],
-    "order": 280,
+    "order": 256,
     "category_orders": {
       "Puppets & Animatronics": 15
     }
@@ -3425,7 +3148,7 @@
       "Puppets & Animatronics"
     ],
     "productions": [],
-    "order": 281,
+    "order": 257,
     "category_orders": {
       "Puppets & Animatronics": 16
     }
@@ -3438,7 +3161,7 @@
       "Puppets & Animatronics"
     ],
     "productions": [],
-    "order": 282,
+    "order": 258,
     "category_orders": {
       "Puppets & Animatronics": 17
     }
@@ -3451,7 +3174,7 @@
       "Puppets & Animatronics"
     ],
     "productions": [],
-    "order": 283,
+    "order": 259,
     "category_orders": {
       "Puppets & Animatronics": 18
     }
@@ -3464,7 +3187,7 @@
       "Realistic Animals"
     ],
     "productions": [],
-    "order": 284,
+    "order": 260,
     "category_orders": {
       "Realistic Animals": 20
     }
@@ -3477,7 +3200,7 @@
       "Realistic Animals"
     ],
     "productions": [],
-    "order": 285,
+    "order": 261,
     "category_orders": {
       "Realistic Animals": 21
     }
@@ -3490,9 +3213,9 @@
       "Character Make Up"
     ],
     "productions": [],
-    "order": 286,
+    "order": 262,
     "category_orders": {
-      "Character Make Up": 27
+      "Character Make Up": 19
     }
   },
   {
@@ -3503,9 +3226,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 287,
+    "order": 263,
     "category_orders": {
-      "Horror Fantasy": 66
+      "Horror Fantasy": 63
     }
   },
   {
@@ -3516,9 +3239,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 288,
+    "order": 264,
     "category_orders": {
-      "Horror Fantasy": 67
+      "Horror Fantasy": 64
     }
   },
   {
@@ -3529,9 +3252,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 289,
+    "order": 265,
     "category_orders": {
-      "Horror Fantasy": 68
+      "Horror Fantasy": 65
     }
   },
   {
@@ -3541,9 +3264,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 290,
+    "order": 266,
     "category_orders": {
-      "Horror Fantasy": 69
+      "Horror Fantasy": 66
     }
   },
   {
@@ -3553,9 +3276,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 291,
+    "order": 267,
     "category_orders": {
-      "Horror Fantasy": 70
+      "Horror Fantasy": 67
     }
   },
   {
@@ -3565,9 +3288,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 292,
+    "order": 268,
     "category_orders": {
-      "Horror Fantasy": 71
+      "Horror Fantasy": 68
     }
   },
   {
@@ -3578,9 +3301,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 293,
+    "order": 269,
     "category_orders": {
-      "Horror Fantasy": 72
+      "Horror Fantasy": 69
     }
   },
   {
@@ -3591,9 +3314,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 294,
+    "order": 270,
     "category_orders": {
-      "Horror Fantasy": 73
+      "Horror Fantasy": 70
     }
   },
   {
@@ -3604,9 +3327,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 295,
+    "order": 271,
     "category_orders": {
-      "Horror Fantasy": 74
+      "Horror Fantasy": 71
     }
   },
   {
@@ -3617,9 +3340,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 296,
+    "order": 272,
     "category_orders": {
-      "Horror Fantasy": 75
+      "Horror Fantasy": 72
     }
   },
   {
@@ -3630,9 +3353,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 297,
+    "order": 273,
     "category_orders": {
-      "Horror Fantasy": 76
+      "Horror Fantasy": 73
     }
   },
   {
@@ -3642,10 +3365,10 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 298,
+    "order": 274,
     "hidden": false,
     "category_orders": {
-      "Horror Fantasy": 77
+      "Horror Fantasy": 74
     }
   },
   {
@@ -3656,9 +3379,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 299,
+    "order": 275,
     "category_orders": {
-      "Horror Fantasy": 78
+      "Horror Fantasy": 75
     }
   },
   {
@@ -3669,9 +3392,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 300,
+    "order": 276,
     "category_orders": {
-      "Horror Fantasy": 79
+      "Horror Fantasy": 76
     }
   },
   {
@@ -3682,9 +3405,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 301,
+    "order": 277,
     "category_orders": {
-      "Horror Fantasy": 80
+      "Horror Fantasy": 77
     }
   },
   {
@@ -3695,9 +3418,9 @@
       "Horror Fantasy"
     ],
     "productions": [],
-    "order": 302,
+    "order": 278,
     "category_orders": {
-      "Horror Fantasy": 81
+      "Horror Fantasy": 78
     }
   },
   {
@@ -3707,9 +3430,9 @@
     "categories": [
       "Horror Fantasy"
     ],
-    "order": 303,
+    "order": 279,
     "category_orders": {
-      "Horror Fantasy": 82
+      "Horror Fantasy": 79
     }
   }
 ]

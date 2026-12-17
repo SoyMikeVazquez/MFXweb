@@ -744,6 +744,28 @@ function GalleryAdminContent() {
     }
   };
 
+  const uncategorizedOrHiddenCount = useMemo(() => {
+    return gallery.filter((i) => {
+      const isHidden = i.hidden === true;
+      const hasCategoryOrVideo = i.is_video === true || (Array.isArray(i.categories) && i.categories.length > 0);
+      return isHidden || !hasCategoryOrVideo;
+    }).length;
+  }, [gallery]);
+
+  const handleCleanUncategorizedAndHidden = () => {
+    if (uncategorizedOrHiddenCount === 0) return;
+    if (!window.confirm(`Se eliminarán ${uncategorizedOrHiddenCount} imagen(es) que están ocultas o sin categoría asignada.\n\n¿Continuar? (Luego haz clic en GUARDAR CAMBIOS para aplicar).`)) {
+      return;
+    }
+    const cleaned = gallery.filter((i) => {
+      const isHidden = i.hidden === true;
+      const hasCategoryOrVideo = i.is_video === true || (Array.isArray(i.categories) && i.categories.length > 0);
+      return !isHidden && hasCategoryOrVideo;
+    });
+    setGallery(normalizeGalleryOrders(cleaned));
+    showToast(`Se limpiaron ${uncategorizedOrHiddenCount} imagen(es) ocultas o sin categoría. No olvides GUARDAR CAMBIOS.`);
+  };
+
   const handleEditImageClick = (item) => {
     setEditingItem(item);
     if (editImageInputRef.current) {
@@ -1383,6 +1405,17 @@ function GalleryAdminContent() {
                   ))}
                   <option value="Videos">VIDEOS</option>
                 </select>
+
+                {uncategorizedOrHiddenCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleCleanUncategorizedAndHidden}
+                    title="Eliminar imágenes ocultas o sin categoría"
+                    className="flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold uppercase tracking-wider font-['Oswald'] rounded border border-red-900/70 bg-red-950/30 text-red-300 hover:bg-red-900 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <Trash2 size={13} /> Limpiar ({uncategorizedOrHiddenCount})
+                  </button>
+                )}
               </div>
             </div>
 
