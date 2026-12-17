@@ -425,6 +425,11 @@ function GalleryAdminContent() {
           setIsUploading(false);
           return;
         }
+        if (uploadCategories.length === 0) {
+          showToast('Debes seleccionar al menos una categoría antes de subir.', 'error');
+          setIsUploading(false);
+          return;
+        }
 
         let successCount = 0;
         let errorCount = 0;
@@ -1236,7 +1241,7 @@ function GalleryAdminContent() {
               {/* Category Toggles */}
               <div>
                 <label className="block text-xs uppercase tracking-widest text-neutral-400 font-['Oswald'] mb-3">
-                  Categorías asociadas
+                  Categorías asociadas {uploadType === 'image' && <span className="text-red-500">*</span>}
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {CATEGORIES.map(cat => {
@@ -1257,14 +1262,19 @@ function GalleryAdminContent() {
                     );
                   })}
                 </div>
+                {uploadType === 'image' && uploadCategories.length === 0 && (
+                  <p className="text-[11px] text-red-400/80 italic mt-2">
+                    Selecciona al menos una categoría para poder subir la imagen.
+                  </p>
+                )}
               </div>
 
               {/* Submit Button */}
               <button
                 type="submit"
-                disabled={isUploading || (uploadType === 'image' ? !uploadFile : (!videoThumbnailFile || (videoSourceType === 'link' ? !videoUrl : !videoFile)))}
+                disabled={isUploading || (uploadType === 'image' ? (!uploadFile || uploadCategories.length === 0) : (!videoThumbnailFile || (videoSourceType === 'link' ? !videoUrl : !videoFile)))}
                 className={`w-full py-4 text-xs font-bold uppercase tracking-widest border transition-all duration-500 font-['Oswald'] flex items-center justify-center gap-2 ${
-                  isUploading || (uploadType === 'image' ? !uploadFile : (!videoThumbnailFile || (videoSourceType === 'link' ? !videoUrl : !videoFile)))
+                  isUploading || (uploadType === 'image' ? (!uploadFile || uploadCategories.length === 0) : (!videoThumbnailFile || (videoSourceType === 'link' ? !videoUrl : !videoFile)))
                     ? 'border-neutral-900 bg-neutral-900/10 text-neutral-600 cursor-not-allowed'
                     : 'border-red-950 bg-red-950/20 text-white hover:bg-red-900 hover:border-red-700 cursor-pointer shadow-lg hover:shadow-red-950/30'
                 }`}
