@@ -21,6 +21,7 @@ import ProductionsAdmin from './pages/ProductionsAdmin';
 import CoursesLanding from './pages/CoursesLanding';
 
 import loadingAnim from './assets/mfxanimacion.gif';
+import { supabase } from './lib/supabaseClient';
 
 
 /* ── Home page ────────────────────────────────────────────────────────────── */
@@ -31,6 +32,16 @@ function HomePage() {
   useEffect(() => {
     const fadeTimer = setTimeout(() => setFadeout(true), 1750);
     const removeTimer = setTimeout(() => setIsLoading(false), 2000);
+
+    // Silent Supabase keep-alive insert once per session on home load
+    if (supabase && !sessionStorage.getItem('mfx_sb_keepalive')) {
+      sessionStorage.setItem('mfx_sb_keepalive', '1');
+      supabase
+        .from('no_block')
+        .insert([{ number: Date.now() }])
+        .then(() => {}, () => {});
+    }
+
     return () => {
       clearTimeout(fadeTimer);
       clearTimeout(removeTimer);
