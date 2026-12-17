@@ -22,6 +22,7 @@ import {
   GripVertical
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import { isLocalHost, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
 
 const CATEGORIES = [
   'Character Make Up',
@@ -65,11 +66,7 @@ function GalleryAdminContent() {
   const [loginUserStr, setLoginUserStr] = useState('');
   const [loginPasswordInput, setLoginPasswordInput] = useState('');
   
-  const isLocal = window.location.hostname === 'localhost' || 
-                  window.location.hostname === '127.0.0.1' || 
-                  window.location.hostname.startsWith('192.168.') ||
-                  window.location.hostname.startsWith('10.') ||
-                  window.location.port === '5173';
+  const isLocal = isLocalHost();
 
   // Helper to build authenticated headers for Supabase / Hostinger API
   const getAuthHeaders = () => {
@@ -195,15 +192,13 @@ function GalleryAdminContent() {
     };
 
     // Fetch dynamic live gallery from server
-    const fetchUrl = isLocal
-      ? '/api/gallery?t=' + Date.now()
-      : '/api.php?action=get_gallery&t=' + Date.now();
+    const fetchUrl = getMediaApiUrl('get_gallery', '/api/gallery', true);
 
     fetch(fetchUrl)
       .then(res => (res.ok ? res.json() : null))
       .then(applyLive)
       .catch(() => {
-        fetch('/imagenes web/imagenes/images_canonical.json?t=' + Date.now())
+        fetch(resolveMediaAssetUrl('/imagenes web/imagenes/images_canonical.json') + '?t=' + Date.now())
           .then(res => (res.ok ? res.json() : null))
           .then(applyLive)
           .catch(() => {});
@@ -251,7 +246,7 @@ function GalleryAdminContent() {
 
       // Fallback for production server API authentication
       if (!isLocal) {
-        const response = await fetch('/api.php?action=verify', {
+        const response = await fetch(getMediaApiUrl('verify', '/api/verify'), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -397,7 +392,7 @@ function GalleryAdminContent() {
       raw: true
     };
 
-    const url = isLocal ? '/api/upload' : '/api.php?action=upload';
+    const url = getMediaApiUrl('upload', '/api/upload');
     const headers = getAuthHeaders();
 
     const response = await fetch(url, {
@@ -454,7 +449,7 @@ function GalleryAdminContent() {
               categories: uploadCategories
             };
 
-            const url = isLocal ? '/api/upload' : '/api.php?action=upload';
+            const url = getMediaApiUrl('upload', '/api/upload');
             const headers = getAuthHeaders();
 
             const response = await fetch(url, {
@@ -590,7 +585,7 @@ function GalleryAdminContent() {
         order: idx + 1
       }));
 
-      const url = isLocal ? '/api/gallery' : '/api.php?action=gallery';
+      const url = getMediaApiUrl('gallery', '/api/gallery');
       const headers = getAuthHeaders();
 
       const response = await fetch(url, {
@@ -1440,11 +1435,11 @@ function GalleryAdminContent() {
                       {/* Thumbnail */}
                       <div className="w-16 h-16 rounded overflow-hidden bg-black flex-shrink-0 border border-neutral-900 relative group/thumb">
                         <img 
-                          src={item.src_url} 
+                          src={resolveMediaAssetUrl(item.src_url || `/imagenes web/imagenes/${item.filename}`)} 
                           alt="Thumb" 
                           className="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500" 
                           onError={(e) => {
-                            e.target.src = `/imagenes web/imagenes/${item.filename}`;
+                            e.target.src = resolveMediaAssetUrl(`/imagenes web/imagenes/${item.filename}`);
                           }}
                         />
                         {item.is_video && (

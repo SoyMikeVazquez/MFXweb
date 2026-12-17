@@ -358,6 +358,20 @@ function galleryAdminPlugin(env = {}) {
   }
 }
 
+function excludeExternalMediaPlugin(env = {}) {
+  return {
+    name: 'exclude-external-media',
+    closeBundle() {
+      const mediaUrl = (env.VITE_MEDIA_URL || process.env.VITE_MEDIA_URL || '').trim();
+      if (!mediaUrl) return;
+      const outMediaDir = path.resolve(process.cwd(), 'out', 'imagenes web');
+      if (fs.existsSync(outMediaDir)) {
+        fs.rmSync(outMediaDir, { recursive: true, force: true });
+      }
+    }
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
@@ -367,6 +381,7 @@ export default defineConfig(({ mode }) => {
       react(),
       tailwindcss(),
       galleryAdminPlugin(env),
+      excludeExternalMediaPlugin(env),
     ],
     server: {
       watch: {

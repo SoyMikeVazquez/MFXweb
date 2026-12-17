@@ -7,7 +7,7 @@
 // Enable CORS for frontend integration
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Supabase-Token, X-Admin-User, X-Admin-Password, apikey");
-header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit(0);
@@ -69,6 +69,7 @@ if ($action === 'get_views') {
             }
         }
     }
+    header('Content-Type: application/json');
     echo json_encode(["success" => true, "views" => $views]);
     exit;
 }

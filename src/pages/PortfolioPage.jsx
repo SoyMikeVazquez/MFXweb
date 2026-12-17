@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo, Fragment } from 'rea
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, X, ChevronLeft, ChevronRight, Mail, Play, Eye, Folder } from 'lucide-react';
 import Navbar from '../components/Navbar';
+import { isLocalHost, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
 
 /* ─── Category order matching the reference site ─────────────────────────── */
 const CATEGORY_ORDER = [
@@ -116,16 +117,16 @@ function GalleryItem({ img, index, onClick, isRectangular, views }) {
   const [error, setError] = useState(false);
   const imgRef = useRef(null);
 
-  // Calculate reliable image URL (prefers local path over broken WordPress URLs)
+  // Calculate reliable image URL (prefers local/media path over broken WordPress URLs)
   const resolveSrc = (item) => {
     if (!item) return '';
     if (item.src_url && !item.src_url.includes('/wp-content/') && !item.src_url.includes('maquillajefxmexico.com/wp-content')) {
-      return item.src_url;
+      return resolveMediaAssetUrl(item.src_url);
     }
     if (item.filename) {
-      return `/imagenes web/imagenes/${item.filename}`;
+      return resolveMediaAssetUrl(`/imagenes web/imagenes/${item.filename}`);
     }
-    return item.src_url || '';
+    return resolveMediaAssetUrl(item.src_url || '');
   };
 
   const [currentSrc, setCurrentSrc] = useState(() => resolveSrc(img));
@@ -144,7 +145,7 @@ function GalleryItem({ img, index, onClick, isRectangular, views }) {
 
   const handleError = () => {
     if (img.filename) {
-      const localFallback = `/imagenes web/imagenes/${img.filename}`;
+      const localFallback = resolveMediaAssetUrl(`/imagenes web/imagenes/${img.filename}`);
       if (currentSrc !== localFallback) {
         setCurrentSrc(localFallback);
         return;
@@ -226,12 +227,12 @@ function Lightbox({ images, index, views, onClose, onPrev, onNext }) {
   const resolveHighRes = (item) => {
     if (!item) return '';
     if (item.src_url && !item.src_url.includes('/wp-content/') && !item.src_url.includes('maquillajefxmexico.com/wp-content')) {
-      return item.src_url.replace(/-\d+x\d+(?=\.[a-z]+$)/i, '');
+      return resolveMediaAssetUrl(item.src_url.replace(/-\d+x\d+(?=\.[a-z]+$)/i, ''));
     }
     if (item.filename) {
-      return `/imagenes web/imagenes/${item.filename}`;
+      return resolveMediaAssetUrl(`/imagenes web/imagenes/${item.filename}`);
     }
-    return item.src_url ? item.src_url.replace(/-\d+x\d+(?=\.[a-z]+$)/i, '') : '';
+    return resolveMediaAssetUrl(item.src_url ? item.src_url.replace(/-\d+x\d+(?=\.[a-z]+$)/i, '') : '');
   };
 
   const [imgSrc, setImgSrc] = useState(() => resolveHighRes(img));
@@ -256,8 +257,8 @@ function Lightbox({ images, index, views, onClose, onPrev, onNext }) {
 
   const handleImageError = () => {
     if (!img.filename) return;
-    // If the remote high-res fails, fall back to the local image
-    const localPath = `/imagenes web/imagenes/${img.filename}`;
+    // If the remote high-res fails, fall back to the media folder image
+    const localPath = resolveMediaAssetUrl(`/imagenes web/imagenes/${img.filename}`);
     if (imgSrc !== localPath) {
       setImgSrc(localPath);
     }
@@ -451,7 +452,7 @@ export default function PortfolioPage() {
   const [views, setViews] = useState({});
   const [loadingGallery, setLoadingGallery] = useState(true);
 
-  const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+  const isLocal = isLocalHost();
 
   const [prodsData, setProdsData] = useState([]);
   const [galleryImages, setGalleryImages] = useState([]);
@@ -467,30 +468,26 @@ export default function PortfolioPage() {
       }
     };
 
-    const fetchUrl = isLocal
-      ? '/api/productions?t=' + Date.now()
-      : '/api.php?action=get_productions&t=' + Date.now();
+    const fetchUrl = getMediaApiUrl('get_productions', '/api/productions', true);
     fetch(fetchUrl)
       .then((res) => (res.ok ? res.json() : null))
       .then(applyProductions)
       .catch(() => {
-        fetch('/imagenes web/imagenes/productions.json?t=' + Date.now())
+        fetch(resolveMediaAssetUrl('/imagenes web/imagenes/productions.json') + '?t=' + Date.now())
           .then((res) => (res.ok ? res.json() : null))
           .then(applyProductions)
           .catch(() => {});
       });
 
     // Fetch dynamic live gallery canonical images
-    const galleryUrl = isLocal
-      ? '/api/gallery?t=' + Date.now()
-      : '/api.php?action=get_gallery&t=' + Date.now();
+    const galleryUrl = getMediaApiUrl('get_gallery', '/api/gallery', true);
     fetch(galleryUrl)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) setGalleryImages(data);
       })
       .catch(() => {
-        fetch('/imagenes web/imagenes/images_canonical.json?t=' + Date.now())
+        fetch(resolveMediaAssetUrl('/imagenes web/imagenes/images_canonical.json') + '?t=' + Date.now())
           .then((res) => (res.ok ? res.json() : null))
           .then((data) => {
             if (Array.isArray(data) && data.length > 0) setGalleryImages(data);
@@ -534,7 +531,7 @@ export default function PortfolioPage() {
   useEffect(() => {
     const fetchViews = async () => {
       try {
-        const url = isLocal ? '/api/views' : '/api.php?action=get_views';
+        const url = getMediaApiUrl('get_views', '/api/views');
         const response = await fetch(url);
         if (response.ok) {
           const resData = await response.json();
@@ -562,7 +559,7 @@ export default function PortfolioPage() {
 
       const recordView = async () => {
         try {
-          const url = isLocal ? '/api/views' : '/api.php?action=view';
+          const url = getMediaApiUrl('view', '/api/views');
           await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

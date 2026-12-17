@@ -26,6 +26,7 @@ import {
   Image as ImageIcon
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import { isLocalHost, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
 
 /**
  * Normaliza la estructura de productions.json para garantizar que cada Producción (Carpeta)
@@ -235,12 +236,7 @@ function ProductionsAdminContent() {
   const [loginUserStr, setLoginUserStr] = useState('');
   const [loginPasswordInput, setLoginPasswordInput] = useState('');
 
-  const isLocal =
-    window.location.hostname === 'localhost' ||
-    window.location.hostname === '127.0.0.1' ||
-    window.location.hostname.startsWith('192.168.') ||
-    window.location.hostname.startsWith('10.') ||
-    window.location.port === '5173';
+  const isLocal = isLocalHost();
 
   const getAuthHeaders = () => {
     const headers = { 'Content-Type': 'application/json' };
@@ -326,9 +322,7 @@ function ProductionsAdminContent() {
 
   // Cargar producciones frescas desde el servidor al montar
   useEffect(() => {
-    const fetchUrl = isLocal
-      ? '/api/productions?t=' + Date.now()
-      : '/api.php?action=get_productions&t=' + Date.now();
+    const fetchUrl = getMediaApiUrl('get_productions', '/api/productions', true);
 
     fetch(fetchUrl)
       .then(res => (res.ok ? res.json() : null))
@@ -398,7 +392,7 @@ function ProductionsAdminContent() {
       }
 
       if (!isLocal) {
-        const response = await fetch('/api.php?action=verify', {
+        const response = await fetch(getMediaApiUrl('verify', '/api/verify'), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -450,7 +444,7 @@ function ProductionsAdminContent() {
   const persistProductions = async (nextList, successMsg = 'Cambios guardados en Producciones.') => {
     setIsSaving(true);
     const payload = serializeProductionsForSave(nextList);
-    const url = isLocal ? '/api/productions' : '/api.php?action=productions';
+    const url = getMediaApiUrl('productions', '/api/productions');
     const headers = isLocal ? { 'Content-Type': 'application/json' } : getAuthHeaders();
 
     try {
@@ -752,7 +746,7 @@ function ProductionsAdminContent() {
 
     setIsUploading(true);
     const uploadedEntries = [];
-    const uploadEndpoint = isLocal ? '/api/upload' : '/api.php?action=upload';
+    const uploadEndpoint = getMediaApiUrl('upload', '/api/upload');
     const headers = isLocal ? { 'Content-Type': 'application/json' } : getAuthHeaders();
 
     try {
@@ -1715,11 +1709,11 @@ function ProductionsAdminContent() {
                           {/* Miniatura */}
                           <div className="w-16 h-16 rounded overflow-hidden bg-black border border-neutral-800 shrink-0">
                             <img
-                              src={item.src_url}
+                              src={resolveMediaAssetUrl(item.src_url || `/imagenes web/imagenes/${item.filename}`)}
                               alt={item.hover_caption || item.filename}
                               className="w-full h-full object-cover"
                               onError={e => {
-                                e.target.src = `/imagenes web/imagenes/${item.filename}`;
+                                e.target.src = resolveMediaAssetUrl(`/imagenes web/imagenes/${item.filename}`);
                               }}
                             />
                           </div>
