@@ -26,7 +26,7 @@ import {
   Image as ImageIcon
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
-import { shouldUseRemoteMedia, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
+import { isLocalHost, shouldUseRemoteMedia, getDataApiUrl, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
 
 /**
  * Normaliza la estructura de productions.json para garantizar que cada Producción (Carpeta)
@@ -236,7 +236,8 @@ function ProductionsAdminContent() {
   const [loginUserStr, setLoginUserStr] = useState('');
   const [loginPasswordInput, setLoginPasswordInput] = useState('');
 
-  const isLocal = !shouldUseRemoteMedia();
+  const isLocal = isLocalHost();
+  const requiresRemoteAuth = shouldUseRemoteMedia();
 
   const getAuthHeaders = () => {
     const headers = { 'Content-Type': 'application/json' };
@@ -322,7 +323,7 @@ function ProductionsAdminContent() {
 
   // Cargar producciones frescas desde el servidor al montar
   useEffect(() => {
-    const fetchUrl = getMediaApiUrl('get_productions', '/api/productions', true);
+    const fetchUrl = getDataApiUrl('get_productions', '/api/productions', true);
 
     fetch(fetchUrl)
       .then(res => (res.ok ? res.json() : null))
@@ -392,7 +393,7 @@ function ProductionsAdminContent() {
       }
 
       if (!isLocal) {
-        const response = await fetch(getMediaApiUrl('verify', '/api/verify'), {
+        const response = await fetch(getDataApiUrl('verify', '/api/verify'), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -444,7 +445,7 @@ function ProductionsAdminContent() {
   const persistProductions = async (nextList, successMsg = 'Cambios guardados en Producciones.') => {
     setIsSaving(true);
     const payload = serializeProductionsForSave(nextList);
-    const url = getMediaApiUrl('productions', '/api/productions');
+    const url = getDataApiUrl('productions', '/api/productions');
     const headers = isLocal ? { 'Content-Type': 'application/json' } : getAuthHeaders();
 
     try {
@@ -747,7 +748,7 @@ function ProductionsAdminContent() {
     setIsUploading(true);
     const uploadedEntries = [];
     const uploadEndpoint = getMediaApiUrl('upload', '/api/upload');
-    const headers = isLocal ? { 'Content-Type': 'application/json' } : getAuthHeaders();
+    const headers = requiresRemoteAuth ? getAuthHeaders() : { 'Content-Type': 'application/json' };
 
     try {
       for (let i = 0; i < uploadFiles.length; i++) {

@@ -12,7 +12,7 @@ function galleryAdminPlugin(env = {}) {
         // Handle reading images_canonical.json
         if (req.method === 'GET' && req.url.startsWith('/api/gallery')) {
           try {
-            const targetPath = './public/imagenes web/imagenes/images_canonical.json';
+            const targetPath = './public/data/images_canonical.json';
             let data = [];
             if (fs.existsSync(targetPath)) {
               data = JSON.parse(fs.readFileSync(targetPath, 'utf-8'));
@@ -37,7 +37,8 @@ function galleryAdminPlugin(env = {}) {
             });
 
             const parsed = JSON.parse(body);
-            const targetPath = './public/imagenes web/imagenes/images_canonical.json';
+            const targetPath = './public/data/images_canonical.json';
+            fs.mkdirSync('./public/data', { recursive: true });
             
             fs.writeFileSync(targetPath, JSON.stringify(parsed, null, 2), 'utf-8');
             
@@ -105,7 +106,7 @@ function galleryAdminPlugin(env = {}) {
         // Handle reading productions.json
         if (req.method === 'GET' && req.url.startsWith('/api/productions')) {
           try {
-            const targetPath = './public/imagenes web/imagenes/productions.json';
+            const targetPath = './public/data/productions.json';
             let data = [];
             if (fs.existsSync(targetPath)) {
               data = JSON.parse(fs.readFileSync(targetPath, 'utf-8'));
@@ -130,7 +131,8 @@ function galleryAdminPlugin(env = {}) {
             });
 
             const parsed = JSON.parse(body);
-            const targetPath = './public/imagenes web/imagenes/productions.json';
+            const targetPath = './public/data/productions.json';
+            fs.mkdirSync('./public/data', { recursive: true });
             
             fs.writeFileSync(targetPath, JSON.stringify(parsed, null, 2), 'utf-8');
             

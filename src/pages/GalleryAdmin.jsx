@@ -22,7 +22,7 @@ import {
   GripVertical
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
-import { shouldUseRemoteMedia, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
+import { isLocalHost, shouldUseRemoteMedia, getDataApiUrl, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
 import {
   GALLERY_CATEGORIES,
   belongsToCategory,
@@ -64,7 +64,8 @@ function GalleryAdminContent() {
   const [loginUserStr, setLoginUserStr] = useState('');
   const [loginPasswordInput, setLoginPasswordInput] = useState('');
   
-  const isLocal = !shouldUseRemoteMedia();
+  const isLocal = isLocalHost();
+  const requiresRemoteAuth = shouldUseRemoteMedia();
 
   // Helper to build authenticated headers for Supabase / Hostinger API
   const getAuthHeaders = () => {
@@ -185,14 +186,14 @@ function GalleryAdminContent() {
       }
     };
 
-    // Fetch dynamic live gallery from server
-    const fetchUrl = getMediaApiUrl('get_gallery', '/api/gallery', true);
+    // Fetch dynamic live gallery from server (public/data in dev, out/data in prod)
+    const fetchUrl = getDataApiUrl('get_gallery', '/api/gallery', true);
 
     fetch(fetchUrl)
       .then(res => (res.ok ? res.json() : null))
       .then(applyLive)
       .catch(() => {
-        fetch(resolveMediaAssetUrl('/imagenes web/imagenes/images_canonical.json') + '?t=' + Date.now())
+        fetch('/data/images_canonical.json?t=' + Date.now())
           .then(res => (res.ok ? res.json() : null))
           .then(applyLive)
           .catch(() => {});
@@ -240,7 +241,7 @@ function GalleryAdminContent() {
 
       // Fallback for production server API authentication
       if (!isLocal) {
-        const response = await fetch(getMediaApiUrl('verify', '/api/verify'), {
+        const response = await fetch(getDataApiUrl('verify', '/api/verify'), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -409,7 +410,7 @@ function GalleryAdminContent() {
   const handleUploadSubmit = async (e) => {
     e.preventDefault();
 
-    if (!isLocal && !session && (!username || !password)) {
+    if (requiresRemoteAuth && !session && (!username || !password)) {
       showToast('Por favor, inicia sesión con Supabase para realizar cambios en producción.', 'error');
       return;
     }
@@ -576,7 +577,7 @@ function GalleryAdminContent() {
     try {
       const normalized = normalizeGalleryOrders(gallery);
 
-      const url = getMediaApiUrl('gallery', '/api/gallery');
+      const url = getDataApiUrl('gallery', '/api/gallery');
       const headers = getAuthHeaders();
 
       const response = await fetch(url, {
@@ -715,7 +716,7 @@ function GalleryAdminContent() {
     if (!file || !editingItem) return;
     
     // Check credentials if using remote API
-    if (!isLocal && !session && (!username || !password)) {
+    if (requiresRemoteAuth && !session && (!username || !password)) {
       showToast('Por favor, inicia sesión con Supabase para realizar cambios en producción.', 'error');
       return;
     }
@@ -1351,7 +1352,7 @@ function GalleryAdminContent() {
                   
                   return (
                     <article 
-                      key={item.filename}
+                      key={`${item.filename}__${item.order ?? idx}`}
                       draggable={true}
                       onDragStart={() => handleDragStart(idx)}
                       onDragOver={(e) => handleDragOver(e, idx)}

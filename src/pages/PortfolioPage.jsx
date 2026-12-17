@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo, Fragment } from 'rea
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, X, ChevronLeft, ChevronRight, Mail, Play, Eye, Folder } from 'lucide-react';
 import Navbar from '../components/Navbar';
-import { isLocalHost, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
+import { isLocalHost, getDataApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
 import { getItemOrderInCategory } from '../lib/galleryOrder';
 
 /* ─── Category order matching the reference site ─────────────────────────── */
@@ -472,26 +472,26 @@ export default function PortfolioPage() {
       }
     };
 
-    const fetchUrl = getMediaApiUrl('get_productions', '/api/productions', true);
+    const fetchUrl = getDataApiUrl('get_productions', '/api/productions', true);
     fetch(fetchUrl)
       .then((res) => (res.ok ? res.json() : null))
       .then(applyProductions)
       .catch(() => {
-        fetch(resolveMediaAssetUrl('/imagenes web/imagenes/productions.json') + '?t=' + Date.now())
+        fetch('/data/productions.json?t=' + Date.now())
           .then((res) => (res.ok ? res.json() : null))
           .then(applyProductions)
           .catch(() => {});
       });
 
     // Fetch dynamic live gallery canonical images
-    const galleryUrl = getMediaApiUrl('get_gallery', '/api/gallery', true);
+    const galleryUrl = getDataApiUrl('get_gallery', '/api/gallery', true);
     fetch(galleryUrl)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) setGalleryImages(data);
       })
       .catch(() => {
-        fetch(resolveMediaAssetUrl('/imagenes web/imagenes/images_canonical.json') + '?t=' + Date.now())
+        fetch('/data/images_canonical.json?t=' + Date.now())
           .then((res) => (res.ok ? res.json() : null))
           .then((data) => {
             if (Array.isArray(data) && data.length > 0) setGalleryImages(data);
@@ -535,7 +535,7 @@ export default function PortfolioPage() {
   useEffect(() => {
     const fetchViews = async () => {
       try {
-        const url = getMediaApiUrl('get_views', '/api/views');
+        const url = getDataApiUrl('get_views', '/api/views');
         const response = await fetch(url);
         if (response.ok) {
           const resData = await response.json();
@@ -563,7 +563,7 @@ export default function PortfolioPage() {
 
       const recordView = async () => {
         try {
-          const url = getMediaApiUrl('view', '/api/views');
+          const url = getDataApiUrl('view', '/api/views');
           await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

@@ -1,10 +1,11 @@
 /**
- * Media & API URL resolution for separating media storage into a Hostinger subdomain.
- * - When VITE_MEDIA_URL is configured (e.g. https://media.maquillajefxmexico.com):
- *   both local dev and production route gallery, productions, views, uploads, and
- *   /imagenes web/* assets to the dedicated media subdomain.
- * - When VITE_MEDIA_URL is empty on localhost: falls back to Vite middleware (/api/*).
- * - Contact/lead email endpoints always remain on the primary domain's /api.php.
+ * Media & Data URL resolution:
+ * - Data/order JSONs (images_canonical.json, productions.json, views.json):
+ *   served from local /api/* (public/data/) in dev and from /api.php (out/data/) in production,
+ *   so editing order locally and deploying out/ updates production order directly.
+ * - Image/video binary files (/imagenes web/*) & uploads:
+ *   served from VITE_MEDIA_URL (https://maquillajefxmexico.com/media) so heavy media
+ *   stays separate and is never re-uploaded on code deploys.
  */
 
 export function isLocalHost() {
@@ -24,6 +25,20 @@ export function shouldUseRemoteMedia() {
   return Boolean(MEDIA_BASE_URL) || !isLocalHost();
 }
 
+/**
+ * URL for reading/writing order & metadata JSONs (stored in public/data -> out/data).
+ */
+export function getDataApiUrl(action, localPath, withTimestamp = false) {
+  if (isLocalHost()) {
+    return withTimestamp ? `${localPath}?t=${Date.now()}` : localPath;
+  }
+  const qs = `action=${encodeURIComponent(action)}${withTimestamp ? `&t=${Date.now()}` : ''}`;
+  return `/api.php?${qs}`;
+}
+
+/**
+ * URL for uploading binary media files into the media folder/subdomain.
+ */
 export function getMediaApiUrl(action, localPath, withTimestamp = false) {
   if (!MEDIA_BASE_URL && isLocalHost()) {
     return withTimestamp ? `${localPath}?t=${Date.now()}` : localPath;

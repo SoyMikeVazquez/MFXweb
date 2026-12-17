@@ -47,18 +47,19 @@ $security_hash = "2b63fb9a31bbc464d9574590aa82333c0ee851fb2fe5555a6e1394f5afefd4
 
 // Paths relative to this api.php file
 $images_dir = __DIR__ . "/imagenes web/imagenes";
-$json_path = $images_dir . "/images_canonical.json";
+$data_dir = __DIR__ . "/data";
+$json_path = $data_dir . "/images_canonical.json";
+$productions_path = $data_dir . "/productions.json";
+$views_path = $data_dir . "/views.json";
 
-// Ensure the directory exists
-if (!file_exists($images_dir)) {
-    mkdir($images_dir, 0755, true);
+if (!file_exists($data_dir)) {
+    @mkdir($data_dir, 0755, true);
 }
 
 $action = isset($_GET['action']) ? $_GET['action'] : '';
 
 // ─── ACTION: GET VIEWS (PUBLIC) ──────────────────────────────────────────────
 if ($action === 'get_views') {
-    $views_path = $images_dir . "/views.json";
     $views = [];
     if (file_exists($views_path)) {
         $content = file_get_contents($views_path);
@@ -76,7 +77,6 @@ if ($action === 'get_views') {
 
 // ─── ACTION: GET PRODUCTIONS (PUBLIC) ────────────────────────────────────────
 if ($action === 'get_productions') {
-    $productions_path = $images_dir . "/productions.json";
     $productions = [];
     if (file_exists($productions_path)) {
         $content = file_get_contents($productions_path);
@@ -121,8 +121,7 @@ if ($action === 'view') {
         exit;
     }
     
-    $views_path = $images_dir . "/views.json";
-    
+    $views = [];
     // Read and write with flock lock to avoid race conditions
     $fp = fopen($views_path, 'c+');
     if ($fp) {
@@ -275,7 +274,6 @@ if ($action === 'productions') {
         exit;
     }
     
-    $productions_path = $images_dir . "/productions.json";
     $success = file_put_contents($productions_path, json_encode($parsed, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
     
     if ($success === false) {
@@ -299,8 +297,8 @@ if ($action === 'gallery') {
         exit;
     }
     
-    if (!file_exists($images_dir)) {
-        @mkdir($images_dir, 0775, true);
+    if (!file_exists($data_dir)) {
+        @mkdir($data_dir, 0775, true);
     }
     
     // Save to disk
@@ -309,7 +307,7 @@ if ($action === 'gallery') {
     if ($success === false) {
         // Attempt chmod fallback
         @chmod($json_path, 0666);
-        @chmod($images_dir, 0777);
+        @chmod($data_dir, 0777);
         $success = @file_put_contents($json_path, json_encode($parsed, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
     }
 
