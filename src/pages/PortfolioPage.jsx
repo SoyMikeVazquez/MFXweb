@@ -2,8 +2,6 @@ import { useState, useEffect, useRef, useCallback, useMemo, Fragment } from 'rea
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, X, ChevronLeft, ChevronRight, Mail, Play, Eye, Folder } from 'lucide-react';
 import Navbar from '../components/Navbar';
-import imagesData from '../../public/imagenes web/imagenes/images_canonical.json';
-import productionsData from '../../public/imagenes web/imagenes/productions.json';
 
 /* ─── Category order matching the reference site ─────────────────────────── */
 const CATEGORY_ORDER = [
@@ -439,13 +437,9 @@ export default function PortfolioPage() {
   const rawCategory = searchParams.get('category');
   const rawMode = searchParams.get('mode');
 
-  const initialProds = Array.isArray(productionsData) ? productionsData : [];
-  const isProdCategory = rawCategory && initialProds.some(p => (typeof p === 'string' ? p : p?.name) === rawCategory);
-  const initialMode = rawMode === 'production' || isProdCategory ? 'production' : 'category';
-
-  const firstProdName = initialProds.length > 0 ? (typeof initialProds[0] === 'string' ? initialProds[0] : initialProds[0]?.name || '') : '';
+  const initialMode = rawMode === 'production' ? 'production' : 'category';
   const validInitial = initialMode === 'production'
-    ? (isProdCategory ? rawCategory : firstProdName)
+    ? (rawCategory || '')
     : (CATEGORY_ORDER.includes(rawCategory) ? rawCategory : 'All');
 
   const [filterMode, setFilterMode] = useState(initialMode); // 'category' | 'production'
@@ -455,32 +449,34 @@ export default function PortfolioPage() {
   const [transitioning, setTransitioning] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [views, setViews] = useState({});
+  const [loadingGallery, setLoadingGallery] = useState(true);
 
   const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
 
-  const [prodsData, setProdsData] = useState(() => {
-    return Array.isArray(productionsData) ? productionsData : [];
-  });
-
-  const [galleryImages, setGalleryImages] = useState(() => {
-    return Array.isArray(imagesData) ? imagesData : [];
-  });
+  const [prodsData, setProdsData] = useState([]);
+  const [galleryImages, setGalleryImages] = useState([]);
 
   useEffect(() => {
+    const applyProductions = (data) => {
+      if (!Array.isArray(data)) return;
+      setProdsData(data);
+      if (rawCategory && data.some((p) => (typeof p === 'string' ? p : p?.name) === rawCategory)) {
+        setFilterMode('production');
+        setActiveCategory(rawCategory);
+        setDisplayCategory(rawCategory);
+      }
+    };
+
     const fetchUrl = isLocal
       ? '/api/productions?t=' + Date.now()
       : '/api.php?action=get_productions&t=' + Date.now();
     fetch(fetchUrl)
       .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (Array.isArray(data)) setProdsData(data);
-      })
+      .then(applyProductions)
       .catch(() => {
         fetch('/imagenes web/imagenes/productions.json?t=' + Date.now())
           .then((res) => (res.ok ? res.json() : null))
-          .then((data) => {
-            if (Array.isArray(data)) setProdsData(data);
-          })
+          .then(applyProductions)
           .catch(() => {});
       });
 
@@ -500,8 +496,11 @@ export default function PortfolioPage() {
             if (Array.isArray(data) && data.length > 0) setGalleryImages(data);
           })
           .catch(() => {});
+      })
+      .finally(() => {
+        setLoadingGallery(false);
       });
-  }, [isLocal]);
+  }, [isLocal, rawCategory]);
 
   const currentProdObj = useMemo(() => {
     if (filterMode !== 'production') return null;
@@ -710,7 +709,7 @@ export default function PortfolioPage() {
         <div className={`pf-grid ${displayCategory === 'Videos' ? 'pf-grid--videos' : ''}`}>
           {filtered.length === 0 ? (
             <div className="col-span-full py-24 text-center text-neutral-500 font-['Oswald'] uppercase tracking-widest text-sm">
-              No hay imágenes disponibles en esta selección
+              {loadingGallery ? 'Cargando galería...' : 'No hay imágenes disponibles en esta selección'}
             </div>
           ) : (
             filtered.map((img, idx) => {

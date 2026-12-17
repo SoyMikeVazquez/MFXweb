@@ -21,7 +21,6 @@ import {
   Tag,
   GripVertical
 } from 'lucide-react';
-import initialImagesData from '../../public/imagenes web/imagenes/images_canonical.json';
 import { supabase } from '../lib/supabaseClient';
 
 const CATEGORIES = [
@@ -183,13 +182,17 @@ function GalleryAdminContent() {
 
   // Initialize gallery state and sort by order (with live server fetch)
   useEffect(() => {
-    const sorted = [...initialImagesData].sort((a, b) => {
-      if (a.order == null) return 1;
-      if (b.order == null) return -1;
-      return a.order - b.order;
-    });
-    setGallery(sorted);
-    setBaselineGallery(sorted);
+    const applyLive = (data) => {
+      if (Array.isArray(data) && data.length > 0) {
+        const liveSorted = [...data].sort((a, b) => {
+          if (a.order == null) return 1;
+          if (b.order == null) return -1;
+          return a.order - b.order;
+        });
+        setGallery(liveSorted);
+        setBaselineGallery(liveSorted);
+      }
+    };
 
     // Fetch dynamic live gallery from server
     const fetchUrl = isLocal
@@ -198,31 +201,11 @@ function GalleryAdminContent() {
 
     fetch(fetchUrl)
       .then(res => (res.ok ? res.json() : null))
-      .then(data => {
-        if (Array.isArray(data) && data.length > 0) {
-          const liveSorted = [...data].sort((a, b) => {
-            if (a.order == null) return 1;
-            if (b.order == null) return -1;
-            return a.order - b.order;
-          });
-          setGallery(liveSorted);
-          setBaselineGallery(liveSorted);
-        }
-      })
+      .then(applyLive)
       .catch(() => {
         fetch('/imagenes web/imagenes/images_canonical.json?t=' + Date.now())
           .then(res => (res.ok ? res.json() : null))
-          .then(data => {
-            if (Array.isArray(data) && data.length > 0) {
-              const liveSorted = [...data].sort((a, b) => {
-                if (a.order == null) return 1;
-                if (b.order == null) return -1;
-                return a.order - b.order;
-              });
-              setGallery(liveSorted);
-              setBaselineGallery(liveSorted);
-            }
-          })
+          .then(applyLive)
           .catch(() => {});
       });
   }, [isLocal]);
