@@ -26,7 +26,7 @@ import {
   Image as ImageIcon
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
-import { isLocalHost, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
+import { shouldUseRemoteMedia, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
 
 /**
  * Normaliza la estructura de productions.json para garantizar que cada Producción (Carpeta)
@@ -236,7 +236,7 @@ function ProductionsAdminContent() {
   const [loginUserStr, setLoginUserStr] = useState('');
   const [loginPasswordInput, setLoginPasswordInput] = useState('');
 
-  const isLocal = isLocalHost();
+  const isLocal = !shouldUseRemoteMedia();
 
   const getAuthHeaders = () => {
     const headers = { 'Content-Type': 'application/json' };

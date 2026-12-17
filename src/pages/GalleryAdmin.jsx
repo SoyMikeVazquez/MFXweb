@@ -22,7 +22,7 @@ import {
   GripVertical
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
-import { isLocalHost, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
+import { shouldUseRemoteMedia, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
 
 const CATEGORIES = [
   'Character Make Up',
@@ -66,7 +66,7 @@ function GalleryAdminContent() {
   const [loginUserStr, setLoginUserStr] = useState('');
   const [loginPasswordInput, setLoginPasswordInput] = useState('');
   
-  const isLocal = isLocalHost();
+  const isLocal = !shouldUseRemoteMedia();
 
   // Helper to build authenticated headers for Supabase / Hostinger API
   const getAuthHeaders = () => {
@@ -744,9 +744,9 @@ function GalleryAdminContent() {
     const file = e.target.files[0];
     if (!file || !editingItem) return;
     
-    // Check credentials if prod
-    if (!isLocal && (!username || !password)) {
-      showToast('Por favor, introduce usuario y contraseña.', 'error');
+    // Check credentials if using remote API
+    if (!isLocal && !session && (!username || !password)) {
+      showToast('Por favor, inicia sesión con Supabase para realizar cambios en producción.', 'error');
       return;
     }
 
