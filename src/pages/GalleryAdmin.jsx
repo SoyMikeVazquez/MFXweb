@@ -54,6 +54,7 @@ function GalleryAdminContent() {
   // Drag & drop para reordenar
   const [draggedIdx, setDraggedIdx] = useState(null);
   const [dragOverIdx, setDragOverIdx] = useState(null);
+  const [isDraggingUpload, setIsDraggingUpload] = useState(false);
 
   const [session, setSession] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -289,9 +290,9 @@ function GalleryAdminContent() {
     showToast('Sesión cerrada correctamente.');
   };
 
-  // Handle file select (supports multiple files)
-  const handleFileChange = (e) => {
-    const files = Array.from(e.target.files);
+  // Process selected or dropped image files (supports multiple files)
+  const processSelectedImageFiles = (rawFiles) => {
+    const files = Array.from(rawFiles || []);
     if (files.length === 0) return;
 
     // Filter only image files
@@ -318,14 +319,43 @@ function GalleryAdminContent() {
       reader.readAsDataURL(file);
     });
 
-    // Set uploadPreview to first file for backward compat
+    // Set uploadPreview & default caption if none selected yet
     if (uploadFiles.length === 0) {
       const first = imageFiles[0];
       const previewReader = new FileReader();
       previewReader.onloadend = () => setUploadPreview(previewReader.result);
       previewReader.readAsDataURL(first);
-      const baseName = first.name.split('.')[0].replace(/[_-]/g, ' ');
-      setUploadCaption(baseName.charAt(0).toUpperCase() + baseName.slice(1));
+      if (!uploadCaption.trim()) {
+        const baseName = first.name.split('.')[0].replace(/[_-]/g, ' ');
+        setUploadCaption(baseName.charAt(0).toUpperCase() + baseName.slice(1));
+      }
+    }
+  };
+
+  // Handle file select (supports multiple files)
+  const handleFileChange = (e) => {
+    processSelectedImageFiles(e.target.files);
+  };
+
+  const handleUploadDragOver = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!isDraggingUpload) setIsDraggingUpload(true);
+  };
+
+  const handleUploadDragLeave = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.currentTarget.contains(e.relatedTarget)) return;
+    setIsDraggingUpload(false);
+  };
+
+  const handleUploadDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDraggingUpload(false);
+    if (e.dataTransfer?.files?.length) {
+      processSelectedImageFiles(e.dataTransfer.files);
     }
   };
 
@@ -422,6 +452,11 @@ function GalleryAdminContent() {
         // --- Batch Image Upload ---
         if (uploadFiles.length === 0) {
           showToast('Selecciona al menos una imagen primero.', 'error');
+          setIsUploading(false);
+          return;
+        }
+        if (!uploadCaption.trim()) {
+          showToast('Debes ingresar un título / leyenda antes de subir.', 'error');
           setIsUploading(false);
           return;
         }
@@ -1013,8 +1048,16 @@ function GalleryAdminContent() {
                 <div className="space-y-3">
                   <div 
                     onClick={() => fileInputRef.current?.click()}
+                    onDragEnter={handleUploadDragOver}
+                    onDragOver={handleUploadDragOver}
+                    onDragLeave={handleUploadDragLeave}
+                    onDrop={handleUploadDrop}
                     className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center justify-center cursor-pointer transition-all duration-300 bg-[#0d0d0d]/40 ${
-                      uploadPreviews.length > 0 ? 'border-red-900/60 bg-red-950/5' : 'border-neutral-800 hover:border-red-950 hover:bg-red-950/5'
+                      isDraggingUpload
+                        ? 'border-red-600 bg-red-950/20 scale-[1.01]'
+                        : uploadPreviews.length > 0
+                          ? 'border-red-900/60 bg-red-950/5'
+                          : 'border-neutral-800 hover:border-red-950 hover:bg-red-950/5'
                     }`}
                   >
                     <input 
@@ -1226,7 +1269,7 @@ function GalleryAdminContent() {
               {/* Title Input */}
               <div>
                 <label className="block text-xs uppercase tracking-widest text-neutral-400 font-['Oswald'] mb-2">
-                  Título / Leyenda (Español/Inglés)
+                  Título / Leyenda (Español/Inglés) <span className="text-red-500">*</span>
                 </label>
                 <input 
                   type="text" 
@@ -1236,6 +1279,11 @@ function GalleryAdminContent() {
                   className="w-full bg-[#0d0d0d] border border-neutral-900 hover:border-neutral-800 focus:border-red-950 focus:outline-none p-3 text-sm text-white rounded font-sans transition-colors"
                   required
                 />
+                {uploadType === 'image' && !uploadCaption.trim() && (
+                  <p className="text-[11px] text-red-400/80 italic mt-1.5">
+                    Ingresa un nombre o leyenda para poder subir la imagen.
+                  </p>
+                )}
               </div>
 
               {/* Category Toggles */}
@@ -1272,9 +1320,9 @@ function GalleryAdminContent() {
               {/* Submit Button */}
               <button
                 type="submit"
-                disabled={isUploading || (uploadType === 'image' ? (!uploadFile || uploadCategories.length === 0) : (!videoThumbnailFile || (videoSourceType === 'link' ? !videoUrl : !videoFile)))}
+                disabled={isUploading || (uploadType === 'image' ? (uploadFiles.length === 0 || !uploadCaption.trim() || uploadCategories.length === 0) : (!videoThumbnailFile || !uploadCaption.trim() || (videoSourceType === 'link' ? !videoUrl : !videoFile)))}
                 className={`w-full py-4 text-xs font-bold uppercase tracking-widest border transition-all duration-500 font-['Oswald'] flex items-center justify-center gap-2 ${
-                  isUploading || (uploadType === 'image' ? (!uploadFile || uploadCategories.length === 0) : (!videoThumbnailFile || (videoSourceType === 'link' ? !videoUrl : !videoFile)))
+                  isUploading || (uploadType === 'image' ? (uploadFiles.length === 0 || !uploadCaption.trim() || uploadCategories.length === 0) : (!videoThumbnailFile || !uploadCaption.trim() || (videoSourceType === 'link' ? !videoUrl : !videoFile)))
                     ? 'border-neutral-900 bg-neutral-900/10 text-neutral-600 cursor-not-allowed'
                     : 'border-red-950 bg-red-950/20 text-white hover:bg-red-900 hover:border-red-700 cursor-pointer shadow-lg hover:shadow-red-950/30'
                 }`}
