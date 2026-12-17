@@ -396,22 +396,38 @@ if ($action === 'upload') {
         }
     }
     
-    // Calculate new order
+    // Calculate new global order and per-category independent orders
     $maxOrder = 0;
+    $catMaxOrders = [];
     foreach ($gallery as $img) {
         $o = isset($img['order']) ? (int)$img['order'] : 0;
         if ($o > $maxOrder) {
             $maxOrder = $o;
         }
+        $imgCats = isset($img['categories']) && is_array($img['categories']) ? $img['categories'] : [];
+        foreach ($imgCats as $cat) {
+            $co = isset($img['category_orders'][$cat]) ? (int)$img['category_orders'][$cat] : $o;
+            if (!isset($catMaxOrders[$cat]) || $co > $catMaxOrders[$cat]) {
+                $catMaxOrders[$cat] = $co;
+            }
+        }
     }
-    
+
+    $categoryOrders = [];
+    if (is_array($categories)) {
+        foreach ($categories as $cat) {
+            $categoryOrders[$cat] = (isset($catMaxOrders[$cat]) ? $catMaxOrders[$cat] : 0) + 1;
+        }
+    }
+
     $newEntry = [
         "src_url" => "/imagenes web/imagenes/" . $filename,
         "filename" => $filename,
         "hover_caption" => empty($hover_caption) ? pathinfo($filename, PATHINFO_FILENAME) : $hover_caption,
         "categories" => $categories,
         "productions" => $productions,
-        "order" => $maxOrder + 1
+        "order" => $maxOrder + 1,
+        "category_orders" => $categoryOrders
     ];
     
     $gallery[] = $newEntry;

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, X, ChevronLeft, ChevronRight, Mail, Play, Eye, Folder } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import { isLocalHost, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
+import { getItemOrderInCategory } from '../lib/galleryOrder';
 
 /* ─── Category order matching the reference site ─────────────────────────── */
 const CATEGORY_ORDER = [
@@ -105,9 +106,12 @@ function prepareImages(portfolioImages, productionsList, category, filterMode = 
       return img.categories?.includes(category);
     })
     .sort((a, b) => {
-      if (a.order == null) return 1;
-      if (b.order == null) return -1;
-      return a.order - b.order;
+      const oa = getItemOrderInCategory(a, category);
+      const ob = getItemOrderInCategory(b, category);
+      if (oa !== ob) return oa - ob;
+      const ga = a.order ?? Infinity;
+      const gb = b.order ?? Infinity;
+      return ga - gb;
     });
 }
 

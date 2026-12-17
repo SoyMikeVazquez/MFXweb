@@ -23,17 +23,15 @@ import {
 } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { shouldUseRemoteMedia, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
+import {
+  GALLERY_CATEGORIES,
+  belongsToCategory,
+  getItemOrderInCategory,
+  normalizeGalleryOrders,
+  reorderGalleryItem
+} from '../lib/galleryOrder';
 
-const CATEGORIES = [
-  'Character Make Up',
-  'Horror Fantasy',
-  'Old Age',
-  'Realistic Bodies',
-  'Realistic Animals',
-  'Puppets & Animatronics',
-  'Blood Wounds',
-  'Costumes Masks',
-];
+const CATEGORIES = GALLERY_CATEGORIES;
 
 const CATEGORY_LABELS = {
   'Character Make Up': 'CHARACTER MAKE UP',
@@ -181,13 +179,9 @@ function GalleryAdminContent() {
   useEffect(() => {
     const applyLive = (data) => {
       if (Array.isArray(data) && data.length > 0) {
-        const liveSorted = [...data].sort((a, b) => {
-          if (a.order == null) return 1;
-          if (b.order == null) return -1;
-          return a.order - b.order;
-        });
-        setGallery(liveSorted);
-        setBaselineGallery(liveSorted);
+        const liveNormalized = normalizeGalleryOrders(data);
+        setGallery(liveNormalized);
+        setBaselineGallery(liveNormalized);
       }
     };
 
@@ -467,7 +461,7 @@ function GalleryAdminContent() {
             if (resData.error) throw new Error(resData.error);
 
             const newEntry = resData.data;
-            setGallery(prev => [...prev, newEntry].sort((a, b) => (a.order || 0) - (b.order || 0)));
+            setGallery(prev => normalizeGalleryOrders([...prev, newEntry]));
             successCount++;
 
             if (uploadFiles.length > 1) {
@@ -548,7 +542,7 @@ function GalleryAdminContent() {
         };
 
         // Add to local state
-        setGallery(prev => [...prev, newEntry].sort((a, b) => (a.order || 0) - (b.order || 0)));
+        setGallery(prev => normalizeGalleryOrders([...prev, newEntry]));
 
         // Reset video upload fields
         setVideoUrl('');
@@ -580,10 +574,7 @@ function GalleryAdminContent() {
 
     setIsSaving(true);
     try {
-      const normalized = gallery.map((item, idx) => ({
-        ...item,
-        order: idx + 1
-      }));
+      const normalized = normalizeGalleryOrders(gallery);
 
       const url = getMediaApiUrl('gallery', '/api/gallery');
       const headers = getAuthHeaders();
@@ -634,6 +625,29 @@ function GalleryAdminContent() {
     }
   };
 
+  // Active category list sorted by its own independent order (1..N) or global order ('All')
+  const activeCategoryItems = useMemo(() => {
+    return gallery
+      .filter((item) => belongsToCategory(item, selectedCategoryFilter))
+      .sort((a, b) => {
+        const oa = getItemOrderInCategory(a, selectedCategoryFilter);
+        const ob = getItemOrderInCategory(b, selectedCategoryFilter);
+        if (oa !== ob) return oa - ob;
+        return (a.order ?? Infinity) - (b.order ?? Infinity);
+      });
+  }, [gallery, selectedCategoryFilter]);
+
+  // Filter gallery items by search query inside active category
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return activeCategoryItems;
+    return activeCategoryItems.filter(
+      (item) =>
+        item.hover_caption?.toLowerCase().includes(q) ||
+        item.filename?.toLowerCase().includes(q)
+    );
+  }, [activeCategoryItems, searchQuery]);
+
   const handleDrop = (targetFilteredIdx) => {
     if (draggedIdx === null || draggedIdx === targetFilteredIdx) {
       setDraggedIdx(null);
@@ -649,86 +663,42 @@ function GalleryAdminContent() {
       return;
     }
 
-    const fullIndexMoved = gallery.findIndex(g => g.filename === itemMoved.filename);
-    const fullIndexTarget = gallery.findIndex(g => g.filename === itemTarget.filename);
-    if (fullIndexMoved === -1 || fullIndexTarget === -1) {
+    const targetPos = activeCategoryItems.findIndex((g) => g.filename === itemTarget.filename);
+    if (targetPos === -1) {
       setDraggedIdx(null);
       setDragOverIdx(null);
       return;
     }
 
-    const updatedGallery = [...gallery];
-    const [removed] = updatedGallery.splice(fullIndexMoved, 1);
-    updatedGallery.splice(fullIndexTarget, 0, removed);
-
-    const reordered = updatedGallery.map((item, idx) => ({
-      ...item,
-      order: idx + 1
-    }));
-
-    setGallery(reordered);
+    setGallery(reorderGalleryItem(gallery, selectedCategoryFilter, itemMoved.filename, targetPos));
     setDraggedIdx(null);
     setDragOverIdx(null);
   };
-
-
 
   // Reorder functions
   const moveItem = (index, direction) => {
     const newIndex = index + direction;
     if (newIndex < 0 || newIndex >= filteredItems.length) return;
 
-    // Find the actual indices in the full gallery array
     const itemA = filteredItems[index];
     const itemB = filteredItems[newIndex];
+    const targetPos = activeCategoryItems.findIndex((item) => item.filename === itemB.filename);
+    if (targetPos === -1) return;
 
-    const fullIndexA = gallery.findIndex(item => item.filename === itemA.filename);
-    const fullIndexB = gallery.findIndex(item => item.filename === itemB.filename);
-
-    if (fullIndexA === -1 || fullIndexB === -1) return;
-
-    // Swap items in the full gallery list
-    const updatedGallery = [...gallery];
-    const temp = updatedGallery[fullIndexA];
-    updatedGallery[fullIndexA] = updatedGallery[fullIndexB];
-    updatedGallery[fullIndexB] = temp;
-
-    // Recalculate orders based on new positions
-    const reordered = updatedGallery.map((item, idx) => ({
-      ...item,
-      order: idx + 1
-    }));
-
-    setGallery(reordered);
+    setGallery(reorderGalleryItem(gallery, selectedCategoryFilter, itemA.filename, targetPos));
   };
 
   const moveToExtreme = (index, toEnd) => {
     const itemToMove = filteredItems[index];
-    const fullIndex = gallery.findIndex(item => item.filename === itemToMove.filename);
-    if (fullIndex === -1) return;
-
-    const updatedGallery = [...gallery];
-    const [removed] = updatedGallery.splice(fullIndex, 1);
-    
-    if (toEnd) {
-      updatedGallery.push(removed);
-    } else {
-      updatedGallery.unshift(removed);
-    }
-
-    const reordered = updatedGallery.map((item, idx) => ({
-      ...item,
-      order: idx + 1
-    }));
-
-    setGallery(reordered);
+    if (!itemToMove) return;
+    const targetPos = toEnd ? activeCategoryItems.length - 1 : 0;
+    setGallery(reorderGalleryItem(gallery, selectedCategoryFilter, itemToMove.filename, targetPos));
   };
 
   const handleDeleteImage = (item) => {
     if (window.confirm(`¿Estás seguro de que quieres eliminar esta imagen de la galería? Esta acción no se puede deshacer y se aplicará cuando guardes los cambios.\n\n${item.filename}`)) {
       const updatedGallery = gallery.filter(i => i.filename !== item.filename);
-      const reordered = updatedGallery.map((i, idx) => ({ ...i, order: idx + 1 }));
-      setGallery(reordered);
+      setGallery(normalizeGalleryOrders(updatedGallery));
       showToast(`Imagen eliminada: ${item.filename}. No olvides hacer clic en GUARDAR CAMBIOS.`);
     }
   };
@@ -778,25 +748,12 @@ function GalleryAdminContent() {
 
   // Direct order input change
   const handleOrderChange = (item, newOrderStr) => {
-    let newOrder = parseInt(newOrderStr);
+    let newOrder = parseInt(newOrderStr, 10);
     if (isNaN(newOrder) || newOrder < 1) return;
-    if (newOrder > gallery.length) newOrder = gallery.length;
+    const maxLen = activeCategoryItems.length || 1;
+    if (newOrder > maxLen) newOrder = maxLen;
 
-    const currentIdx = gallery.findIndex(i => i.filename === item.filename);
-    if (currentIdx === -1) return;
-
-    const updatedGallery = [...gallery];
-    const [removed] = updatedGallery.splice(currentIdx, 1);
-    
-    // Insert at new index (0-indexed)
-    updatedGallery.splice(newOrder - 1, 0, removed);
-
-    const reordered = updatedGallery.map((i, idx) => ({
-      ...i,
-      order: idx + 1
-    }));
-
-    setGallery(reordered);
+    setGallery(reorderGalleryItem(gallery, selectedCategoryFilter, item.filename, newOrder - 1));
   };
 
   // Toggle item visibility
@@ -836,17 +793,8 @@ function GalleryAdminContent() {
       }
       return i;
     });
-    setGallery(updated);
+    setGallery(normalizeGalleryOrders(updated));
   };
-
-  // Filter gallery items
-  const filteredItems = gallery.filter(item => {
-    const matchesSearch = item.hover_caption?.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          item.filename?.toLowerCase().includes(searchQuery.toLowerCase());
-    
-    if (selectedCategoryFilter === 'All') return matchesSearch;
-    return matchesSearch && item.categories?.includes(selectedCategoryFilter);
-  });
 
   if (authLoading) {
     return (
@@ -1340,9 +1288,16 @@ function GalleryAdminContent() {
             
             {/* Filters Bar */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-neutral-900 pb-6 mb-6">
-              <h2 className="text-xl font-bold uppercase tracking-wider text-white font-['Oswald']">
-                Administrar Orden
-              </h2>
+              <div>
+                <h2 className="text-xl font-bold uppercase tracking-wider text-white font-['Oswald']">
+                  Administrar Orden
+                </h2>
+                <p className="text-[11px] text-neutral-500 mt-0.5 font-sans">
+                  {selectedCategoryFilter === 'All'
+                    ? `Orden general de subida (${activeCategoryItems.length} trabajos)`
+                    : `Orden independiente de ${CATEGORY_LABELS[selectedCategoryFilter] || selectedCategoryFilter} (1 a ${activeCategoryItems.length})`}
+                </p>
+              </div>
               
               <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
                 {/* Search */}
@@ -1388,8 +1343,10 @@ function GalleryAdminContent() {
                 </div>
               ) : (
                 filteredItems.map((item, idx) => {
-                  // Find index in main gallery list
-                  const fullIndex = gallery.findIndex(g => g.filename === item.filename);
+                  const displayOrder = selectedCategoryFilter === 'All'
+                    ? (item.order ?? idx + 1)
+                    : getItemOrderInCategory(item, selectedCategoryFilter);
+                  const maxOrder = activeCategoryItems.length || 1;
                   const isDraggingOver = dragOverIdx === idx;
                   
                   return (
@@ -1422,14 +1379,14 @@ function GalleryAdminContent() {
                         <span className="text-xs font-['Oswald'] text-neutral-500 uppercase mr-1 sm:hidden">Orden:</span>
                         <input 
                           type="number"
-                          value={fullIndex + 1}
+                          value={displayOrder}
                           onChange={(e) => handleOrderChange(item, e.target.value)}
                           className="w-12 bg-black border border-neutral-900 text-center py-1.5 text-xs text-white rounded font-sans focus:outline-none focus:border-red-950 font-bold shrink-0"
                           min="1"
-                          max={gallery.length}
-                          title="Escribe un número para mover de posición directamente"
+                          max={maxOrder}
+                          title={`Escribe un número del 1 al ${maxOrder} para mover de posición`}
                         />
-                        <span className="text-[10px] text-neutral-600 sm:hidden">de {gallery.length}</span>
+                        <span className="text-[10px] text-neutral-600 sm:hidden">de {maxOrder}</span>
                       </div>
 
                       {/* Thumbnail */}
