@@ -10,14 +10,13 @@ import soz from '../assets/Portafolio/soz.jpg';
 import yeti from '../assets/Portafolio/yeti.jpeg';
 
 // Import images from assets/UltimasProducciones
-import turnoNocturno from '../assets/UltimasProducciones/Turno nocturno”.jpg';
+import turnoNocturno from '../assets/UltimasProducciones/turno-nocturno.jpg';
 import dead from '../assets/UltimasProducciones/dead.jpg';
 import lazoDePetra from '../assets/UltimasProducciones/lazo de petra.jpg';
 import parvulos from '../assets/UltimasProducciones/parvulos.jpg';
 import tormento from '../assets/UltimasProducciones/tormento.jpg';
 import cienAnos from '../assets/UltimasProducciones/cien-anos.jpg';
 import demonatrix from '../assets/UltimasProducciones/demonatrix.jpg';
-import blinkTwice from '../assets/UltimasProducciones/blink-twice.jpg';
 import residentEvil from '../assets/UltimasProducciones/resident-evil.png';
 
 const LatestProductions = () => {

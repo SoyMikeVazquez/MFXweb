@@ -9,15 +9,12 @@ import img1 from '../assets/FotosDelCrew/CaracterizacionMomia.jpg';
 import img2 from '../assets/FotosDelCrew/CreacionDeHipopotamos.jpg';
 import img3 from '../assets/FotosDelCrew/DummieBebe.jpg';
 import img4 from '../assets/FotosDelCrew/DummiePero.jpg';
-import img5 from '../assets/FotosDelCrew/MaquillajeFXGuadalajara.jpg';
 import img6 from '../assets/FotosDelCrew/Prostetico Dummie Embarazo.jpg';
 import img7 from '../assets/FotosDelCrew/ResidentEvilTrailer2026Creacion.jpg';
 import img8 from '../assets/FotosDelCrew/SkettiesCreacionComercial.jpg';
-import img9 from '../assets/FotosDelCrew/CaracterizaciónBruja.jpg';
-import img10 from '../assets/FotosDelCrew/CaracterizaciónCavernicula.jpg';
-import img11 from '../assets/FotosDelCrew/FiestaEnLaMadrigueraCómoSeHizo.jpg';
-import img12 from '../assets/FotosDelCrew/ProsteticosCaracterizaciónMomia.jpg';
-import img14 from '../assets/FotosDelCrew/crew-2.jpg';
+import img9 from '../assets/FotosDelCrew/CaracterizacionBruja.jpg';
+import img11 from '../assets/FotosDelCrew/FiestaEnLaMadrigueraComoSeHizo.jpg';
+import img12 from '../assets/FotosDelCrew/ProsteticosCaracterizacionMomia.jpg';
 import img15 from '../assets/FotosDelCrew/crew-3.jpg';
 import img16 from '../assets/FotosDelCrew/crew-4.jpg';
 

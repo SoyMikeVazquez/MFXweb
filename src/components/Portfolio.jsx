@@ -4,18 +4,8 @@ import { useLanguage } from '../LanguageContext';
 
 // Import images from assets/Portafolio
 import bruja from '../assets/Portafolio/bruja.jpg';
-import hora from '../assets/Portafolio/hora.jpeg';
-import resident from '../assets/Portafolio/resident.jpeg';
-import roma from '../assets/Portafolio/roma.jpg';
-import soz from '../assets/Portafolio/soz.jpg';
 import yeti from '../assets/Portafolio/yeti.jpeg';
-import hippos from '../assets/Portafolio/hippos.jpg';
-import oldman from '../assets/Portafolio/oldman.jpg';
-import zombie from '../assets/Portafolio/zombie.jpg';
-import tiger from '../assets/Portafolio/tiger.jpg';
 import witchNew from '../assets/Portafolio/witch_new.png';
-import blood from '../assets/Portafolio/blood.jpg';
-import character from '../assets/Portafolio/character.png';
 import yetiNew from '../assets/Portafolio/yeti_new.jpg';
 import ratPuppet from '../assets/Portafolio/rat_puppet.png';
 
@@ -25,16 +15,6 @@ import newBloodWounds from '../assets/Portafolio/new_blood_wounds.png';
 import newRealisticBodies from '../assets/Portafolio/new_realistic_bodies.jpg';
 import newRomaCharacter from '../assets/Portafolio/new_roma_character.png';
 import newOldAge from '../assets/Portafolio/new_old_age.jpg';
-
-// Import images from assets/UltimasProducciones
-import turnoNocturno from '../assets/UltimasProducciones/Turno nocturno”.jpg';
-import dead from '../assets/UltimasProducciones/dead.jpg';
-import lazoDePetra from '../assets/UltimasProducciones/lazo de petra.jpg';
-import parvulos from '../assets/UltimasProducciones/parvulos.jpg';
-import tormento from '../assets/UltimasProducciones/tormento.jpg';
-import cienAnos from '../assets/UltimasProducciones/cien-anos.jpg';
-import demonatrix from '../assets/UltimasProducciones/demonatrix.jpg';
-import blinkTwice from '../assets/UltimasProducciones/blink-twice.jpg';
 
 const Portfolio = () => {
     const { t } = useLanguage();
