@@ -1378,10 +1378,10 @@ function GalleryAdminContent() {
                   className="bg-[#0d0d0d] border border-neutral-900 hover:border-neutral-800 focus:border-red-950 focus:outline-none px-3 py-2 text-xs text-neutral-400 rounded font-['Oswald'] tracking-wider uppercase"
                 >
                   <option value="All">TODAS LAS CATEGORÍAS</option>
-                  <option value="Videos">VIDEOS</option>
                   {CATEGORIES.map(cat => (
                     <option key={cat} value={cat}>{CATEGORY_LABELS[cat]}</option>
                   ))}
+                  <option value="Videos">VIDEOS</option>
                 </select>
               </div>
             </div>
