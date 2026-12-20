@@ -61,8 +61,9 @@ $action = isset($_GET['action']) ? $_GET['action'] : '';
 // ─── ACTION: GET VIEWS (PUBLIC) ──────────────────────────────────────────────
 if ($action === 'get_views') {
     $views = [];
-    if (file_exists($views_path)) {
-        $content = file_get_contents($views_path);
+    $active_views_path = file_exists($views_path) ? $views_path : ($images_dir . "/views.json");
+    if (file_exists($active_views_path)) {
+        $content = file_get_contents($active_views_path);
         if ($content !== false) {
             $views = json_decode($content, true);
             if (!is_array($views)) {

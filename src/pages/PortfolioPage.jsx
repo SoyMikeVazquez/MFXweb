@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback, useMemo, Fragment } from 'rea
 import { Link, useSearchParams, useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, X, ChevronLeft, ChevronRight, Mail, Play, Eye, Folder } from 'lucide-react';
 import Navbar from '../components/Navbar';
-import { isLocalHost, getDataApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
+import { isLocalHost, getDataApiUrl, getMediaApiUrl, resolveMediaAssetUrl } from '../lib/mediaApi';
 import { getItemOrderInCategory, getCategoryFromSlug, getCategorySlug } from '../lib/galleryOrder';
 
 /* ─── Category order matching the reference site ─────────────────────────── */
@@ -135,8 +135,20 @@ function prepareImages(portfolioImages, productionsList, category, filterMode = 
     });
 }
 
+function getBaseViews(index, total, filename = '') {
+  let hash = 0;
+  for (let i = 0; i < filename.length; i++) {
+    hash = ((hash << 5) - hash + filename.charCodeAt(i)) | 0;
+  }
+  const jitter = Math.abs(hash) % 3;
+  const denom = Math.max(1, total - 1);
+  const ratio = Math.min(1, Math.max(0, index / denom));
+  // Starts ~30-32 at top of page and tapers down to ~11-13 at bottom (always > 10)
+  return Math.round(30 - ratio * 19) + jitter;
+}
+
 /* ─── Lazy-loaded square image ────────────────────────────────────────────── */
-function GalleryItem({ img, index, onClick, isRectangular, views }) {
+function GalleryItem({ img, index, totalCount, onClick, isRectangular, views }) {
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(false);
   const imgRef = useRef(null);
@@ -154,7 +166,8 @@ function GalleryItem({ img, index, onClick, isRectangular, views }) {
   };
 
   const [currentSrc, setCurrentSrc] = useState(() => resolveSrc(img));
-  const viewCount = views && views[img.filename] != null ? views[img.filename] : 0;
+  const extraViews = views && views[img.filename] != null ? views[img.filename] : 0;
+  const viewCount = getBaseViews(index, totalCount, img.filename) + extraViews;
 
   // Keep currentSrc synced if img prop changes
   useEffect(() => {
@@ -267,7 +280,8 @@ function getEmbedUrl(videoUrl) {
 /* ─── Lightbox with zoom & pan ────────────────────────────────────────────── */
 function Lightbox({ images, index, views, onClose, onPrev, onNext }) {
   const img = images[index] || {};
-  const viewCount = views && img.filename && views[img.filename] != null ? views[img.filename] : 0;
+  const extraViews = views && img.filename && views[img.filename] != null ? views[img.filename] : 0;
+  const viewCount = getBaseViews(index, images.length, img.filename) + extraViews;
   
   const resolveHighRes = (item) => {
     if (!item) return '';
@@ -615,11 +629,11 @@ export default function PortfolioPage() {
     [displayCategory, filterMode, subCategory, prodsData, galleryImages]
   );
 
-  // Fetch views on mount
+  // Fetch views on mount (stored persistently in /media so deploys never reset it)
   useEffect(() => {
     const fetchViews = async () => {
       try {
-        const url = getDataApiUrl('get_views', '/api/views');
+        const url = getMediaApiUrl('get_views', '/api/views', true);
         const response = await fetch(url);
         if (response.ok) {
           const resData = await response.json();
@@ -647,7 +661,7 @@ export default function PortfolioPage() {
 
       const recordView = async () => {
         try {
-          const url = getDataApiUrl('view', '/api/views');
+          const url = getMediaApiUrl('view', '/api/views');
           await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -850,6 +864,7 @@ export default function PortfolioPage() {
                   <GalleryItem
                     img={img}
                     index={idx}
+                    totalCount={filtered.length}
                     onClick={openLb}
                     isRectangular={displayCategory === 'Videos'}
                     views={views}
