@@ -47,13 +47,13 @@ $security_hash = "2b63fb9a31bbc464d9574590aa82333c0ee851fb2fe5555a6e1394f5afefd4
 
 // Paths relative to this api.php file
 $images_dir = __DIR__ . "/imagenes web/imagenes";
-$data_dir = __DIR__ . "/data";
-$json_path = $data_dir . "/images_canonical.json";
-$productions_path = $data_dir . "/productions.json";
-$views_path = $data_dir . "/views.json";
+$json_path = $images_dir . "/images_canonical.json";
+$productions_path = $images_dir . "/productions.json";
+$views_path = $images_dir . "/views.json";
 
-if (!file_exists($data_dir)) {
-    @mkdir($data_dir, 0755, true);
+// Ensure the directory exists
+if (!file_exists($images_dir)) {
+    mkdir($images_dir, 0755, true);
 }
 
 $action = isset($_GET['action']) ? $_GET['action'] : '';
@@ -61,9 +61,8 @@ $action = isset($_GET['action']) ? $_GET['action'] : '';
 // ─── ACTION: GET VIEWS (PUBLIC) ──────────────────────────────────────────────
 if ($action === 'get_views') {
     $views = [];
-    $active_views_path = file_exists($views_path) ? $views_path : ($images_dir . "/views.json");
-    if (file_exists($active_views_path)) {
-        $content = file_get_contents($active_views_path);
+    if (file_exists($views_path)) {
+        $content = file_get_contents($views_path);
         if ($content !== false) {
             $views = json_decode($content, true);
             if (!is_array($views)) {
@@ -298,8 +297,8 @@ if ($action === 'gallery') {
         exit;
     }
     
-    if (!file_exists($data_dir)) {
-        @mkdir($data_dir, 0775, true);
+    if (!file_exists($images_dir)) {
+        @mkdir($images_dir, 0775, true);
     }
     
     // Save to disk
@@ -308,7 +307,7 @@ if ($action === 'gallery') {
     if ($success === false) {
         // Attempt chmod fallback
         @chmod($json_path, 0666);
-        @chmod($data_dir, 0777);
+        @chmod($images_dir, 0777);
         $success = @file_put_contents($json_path, json_encode($parsed, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
     }
 
